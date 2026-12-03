@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bubble-placer — speech balloons for unlettered comic art</title>
+<meta name="description" content="Letters speech balloons onto unlettered comic art: balloon size from the words, tails aimed at the speaker's mouth, reading order, balloon trains.">
+<style>
+  :root { --ink:#1b1b1f; --muted:#5d5d66; --bg:#fbfaf7; --line:#e4e1da; --accent:#c2410c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1000px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:2.4rem; margin:0 0 .2em; letter-spacing:-.02em; }
+  h2 { margin:2.4em 0 .6em; font-size:1.4rem; }
+  .lead { font-size:1.2rem; color:var(--muted); margin:0 0 1.4em; }
+  a { color:var(--accent); }
+  .btns a { display:inline-block; margin:0 10px 10px 0; padding:9px 16px; border:1px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; }
+  .btns a.primary { background:var(--ink); color:#fff; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  figure { margin:0 0 28px; }
+  figure img { width:100%; display:block; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  figcaption { color:var(--muted); font-size:.95rem; margin-top:6px; }
+  ul { padding-left:1.2em; } li { margin:.3em 0; }
+  pre { background:#1b1b1f; color:#eee; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:.85rem; line-height:1.45; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  footer { margin-top:60px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width:640px) { .pair { grid-template-columns:1fr; } h1 { font-size:1.9rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>bubble-placer</h1>
+  <p class="lead">Give it finished comic art and the dialogue. It gives back the same art with speech balloons drawn in.</p>
+  <p class="btns">
+    <a class="primary" href="https://github.com/tggo/bubbler">Source on GitHub</a>
+    <a href="https://github.com/tggo/bubbler/blob/main/service/llms.md">HTTP API</a>
+    <a href="https://github.com/tggo/bubbler/blob/main/docs/lessons.md">What we learned</a>
+  </p>
+
+  <div class="pair">
+    <figure><img src="examples/dialog_input.jpg" alt="Unlettered panel with two characters"><figcaption>Input: unlettered panel</figcaption></figure>
+    <figure><img src="examples/dialog_train.jpg" alt="The same panel with three balloons, the last one a balloon train"><figcaption>Output: three lines, the long one set as a balloon train</figcaption></figure>
+  </div>
+
+<pre><code>{"font":"GloriaHallelujah","lines":[
+  {"speaker":"A","text":"Hey!","at":[0.33,0.44]},
+  {"speaker":"B","text":"Yes","at":[0.6,0.31]},
+  {"speaker":"A","text":"I told myself just one glass tonight. That was two glasses ago. Don't judge me. Okay?","at":[0.33,0.44]}]}</code></pre>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><b>Balloon size comes from the words</b>, set in a lettering face checked to contain every glyph the text needs (Cyrillic included).</li>
+    <li><b>The speaker is resolved to a detected face</b> and the <b>tail is aimed at the mouth</b>.</li>
+    <li><b>Reading order is imposed</b>; balloons stay off faces, bodies, each other and the panel edge. Tails never cross a sibling balloon.</li>
+    <li><b>Balloon trains</b>: a long speech is split at the speaker's pauses into hand-style blocks joined by necks. Text too long for one panel still gets lettered, with a warning.</li>
+    <li><b>Per-speaker style</b> measured off a reference page: fill, ink, outline weight, wobble, text colour.</li>
+    <li><b>Font matching</b> by stroke weight and width, returned as a ranked shortlist.</li>
+    <li>Kinds: speech, shout, whisper, thought, caption, free (sound effects).</li>
+  </ul>
+
+  <h2>Whole strips</h2>
+  <figure><img src="examples/duo_kinds.jpg" alt="Strip with speech, shout and thought balloons" loading="lazy"><figcaption>Balloon kinds: speech, a shout, a thought cloud.</figcaption></figure>
+  <figure><img src="examples/duo_styled.jpg" alt="Strip where one character has dark balloons" loading="lazy"><figcaption>Per-speaker style: one character lettered dark with pale type, measured off a reference page.</figcaption></figure>
+  <figure><img src="examples/trio_shop.jpg" alt="Strip with three speakers" loading="lazy"><figcaption>Three speakers, each tail on the right face.</figcaption></figure>
+  <figure><img src="examples/pair_kitchen.jpg" alt="Two-person dialogue strip" loading="lazy"><figcaption>A two-person dialogue across four panels.</figcaption></figure>
+  <figure><img src="examples/love_is_small.jpg" alt="Strip with captions" loading="lazy"><figcaption>Captions without tails.</figcaption></figure>
+
+  <h2>Run it</h2>
+<pre><code>git clone https://github.com/tggo/bubbler && cd bubbler
+pip install -r requirements.txt
+python3 scripts/fetch_models.py && python3 scripts/fetch_fonts.py
+# plus a YOLOv8 face model at models/face_yolov8m.pt (see README → Install)
+python3 service/server.py       # then POST /letter, see service/llms.md</code></pre>
+
+  <footer>AGPL-3.0. One module (<code>bubble_placer/ack.py</code>) is derived from Apache-2.0 code, see <code>licenses/</code>. All art on this page was generated by the author for this project.</footer>
+</main>
+</body>
+</html>

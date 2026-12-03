@@ -1,5 +1,7 @@
 # bubble-placer
 
+Site with examples: https://tggo.github.io/bubbler/
+
 Letters speech balloons onto unlettered comic art. You give it a finished panel (or page) and
 the dialogue; it gives back the same art with balloons drawn in.
 
@@ -79,12 +81,7 @@ Python 3.10+.
 
 ```bash
 pip install -r requirements.txt
-pip install ultralytics torch aiohttp fonttools huggingface_hub
 ```
-
-`requirements.txt` lists only numpy, opencv-python and Pillow. The detectors need `ultralytics`
-and `torch`, the HTTP service needs `aiohttp`, font coverage checks need `fonttools`, and the
-model download script needs `huggingface_hub`.
 
 Then fetch the weights and fonts (both end up gitignored):
 
