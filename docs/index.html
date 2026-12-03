@@ -71,7 +71,8 @@
 # or :gpu with --gpus all; or build: make run-cpu FACE=...
 # open http://localhost:8021/</code></pre>
 <p>Or without Docker:</p>
-<pre><code>pip install -r requirements.txt
+<pre><code>git clone https://github.com/tggo/bubbler && cd bubbler
+pip install -r requirements.txt
 python3 scripts/fetch_models.py && python3 scripts/fetch_fonts.py
 # plus a YOLOv8 face model at models/face_yolov8m.pt (see README → Install)
 python3 service/server.py       # then POST /letter, see service/llms.md</code></pre>
