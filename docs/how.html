@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bubble-placer — under the hood</title>
+<meta name="description" content="Step by step: face detection, speaker resolution, person segmentation, busy-art map, placement cost surfaces and balloon trains.">
+<style>
+  :root { --ink:#1b1b1f; --muted:#5d5d66; --bg:#fbfaf7; --line:#e4e1da; --accent:#c2410c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1000px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:2.4rem; margin:0 0 .2em; letter-spacing:-.02em; }
+  h2 { margin:2.4em 0 .6em; font-size:1.4rem; }
+  .lead { font-size:1.2rem; color:var(--muted); margin:0 0 1.4em; }
+  a { color:var(--accent); }
+  .btns a { display:inline-block; margin:0 10px 10px 0; padding:9px 16px; border:1px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; }
+  .btns a.primary { background:var(--ink); color:#fff; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  figure { margin:0 0 28px; }
+  figure img { width:100%; display:block; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  figcaption { color:var(--muted); font-size:.95rem; margin-top:6px; }
+  ul { padding-left:1.2em; } li { margin:.3em 0; }
+  pre { background:#1b1b1f; color:#eee; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:.85rem; line-height:1.45; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  footer { margin-top:60px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width:640px) { .pair { grid-template-columns:1fr; } h1 { font-size:1.9rem; } }
+  .step { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; margin:0 0 40px; }
+  .step img { width:100%; border:1px solid var(--line); border-radius:6px; display:block; }
+  .step h2 { margin:0 0 .4em; }
+  .n { display:inline-block; min-width:1.8em; color:var(--accent); }
+  .legend { font-size:.9rem; color:var(--muted); }
+  nav a { margin-right:14px; }
+  @media (max-width:760px) { .step { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="./">← bubble-placer</a><a href="https://github.com/tggo/bubbler">GitHub</a></nav>
+  <h1>Under the hood</h1>
+  <p class="lead">One panel, one script, every intermediate step. All images come from a single real run of the service path, recorded by <a href="https://github.com/tggo/bubbler/blob/main/scripts/explain.py"><code>scripts/explain.py</code></a>; nothing is redrawn by hand.</p>
+
+  <section class="step">
+    <img src="how/01_input.jpg" alt="Input" loading="lazy">
+    <div><h2><span class="n">1</span>Input</h2><p>An unlettered panel and a script: three lines, two speakers, each with a rough <code>at</code> point on the speaker.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/02_faces.jpg" alt="Faces" loading="lazy">
+    <div><h2><span class="n">2</span>Faces</h2><p>A YOLOv8 face detector finds every face (green). The mouth point (red) is taken 0.78 of the way down each box. Specks under 3% of the panel's short side are dropped: a lamp highlight was once a "face".</p><p class="legend">Green: face box, padded. Red: mouth.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/03_speakers.jpg" alt="Who speaks" loading="lazy">
+    <div><h2><span class="n">3</span>Who speaks</h2><p>Each <code>at</code> hint snaps to the nearest detected face. Without hints, speakers are given faces left to right in order of first speaking. Tails will aim at the mouth found here.</p><p class="legend">Yellow: the hint and where it snapped.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/04_people.jpg" alt="Person silhouettes" loading="lazy">
+    <div><h2><span class="n">4</span>Person silhouettes</h2><p>SAM3 (text-grounded segmentation, through ComfyUI) cuts out every person. A body is a soft obstacle: a balloon may cover a shoulder if nothing better exists, but never a face. If SAM3 is unreachable, bodies are guessed as a strip under each face box.</p><p class="legend">Coloured: person mask, 70% of this panel.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/05_busy.jpg" alt="Busy art" loading="lazy">
+    <div><h2><span class="n">5</span>Busy art</h2><p>Edge density (Canny at 512 px). Flat wall and sky are cheap to cover; hands, hair and props are not. Computed once, read through a summed-area table, so every candidate rectangle costs four lookups.</p><p class="legend">Red: lots of detail. Dark: flat.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/06_cost_0.jpg" alt="Where "Hey!" can go" loading="lazy">
+    <div><h2><span class="n">6</span>Where "Hey!" can go</h2><p>The balloon is sized from its words, then every centre on a 48×48 grid is scored at four widths: faces (hard), bodies, busy art, distance from the mouth, tail length relative to balloon size, sitting below the speaker, a sibling's tail crossing it, reading order. The cheapest wins (white cross). The hole in the middle is the faces: no candidate there survives.</p><p class="legend">Bright: cheap. Dark: expensive or forbidden. 35,176 candidates scored.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/06_cost_1.jpg" alt="Where "Yes" can go" loading="lazy">
+    <div><h2><span class="n">7</span>Where "Yes" can go</h2><p>Placed after "Hey!", so it pays for overlapping it and for reading before it. Western order reads top to bottom, left to right: the second line has to sit lower or further right than the first.</p><p class="legend">41,328 candidates.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/08_train_cost.jpg" alt="The long line becomes a train" loading="lazy">
+    <div><h2><span class="n">8</span>The long line becomes a train</h2><p>Over 64 characters, so it is split at the speaker's pauses into three beats and drawn as blocks joined by necks. Its own cost surface: faces, the balloons already drawn (white boxes) and everything above the last line read before it (yellow) are walls; bodies and busy art are soft. Four arrangements × four wrap widths × four type sizes are tried; here a staircase at 30 px won.</p><p class="legend">Bright: cheap. Dark: wall. Only a thin strip of background is really free, so the train spills onto her arms; a longer speech would come back with a warning.</p></div>
+  </section>
+  <section class="step">
+    <img src="how/09_result.jpg" alt="Result" loading="lazy">
+    <div><h2><span class="n">9</span>Result</h2><p>Balloons are drawn as one contour with their tail, layered across the panel: every tail, then every body, then every text, so no tail can run over lettering. The same call returns a JSON layout with every box, tail and warning.</p></div>
+  </section>
+  <h2>Whole pages</h2>
+  <p>A multi-panel page goes through <code>scripts/letter_page.py</code> first: Magi finds panels and characters, panels far wider than tall are split back into roughly square parts, a VLM matches speaker names to figures, and reading order is imposed across panels. Then each panel goes through the steps above.</p>
+  <h2>How we know it works</h2>
+  <p>The placement was built against published pages: real balloons are segmented and erased, the placer is asked to put them back, and the result is scored against where the letterer put them. Then a golden set of hand-checked strips guards against regressions. What that taught us, including the metrics that lied, is in <a href="https://github.com/tggo/bubbler/blob/main/docs/lessons.md">docs/lessons.md</a>.</p>
+  <footer>Reproduce: <code>python3 scripts/explain.py panel.png script.json out/</code> (person masks need SAM3 on ComfyUI at <code>BP_COMFY</code>).</footer>
+</main>
+</body>
+</html>

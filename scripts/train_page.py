@@ -164,7 +164,7 @@ def letter_train(page: np.ndarray, beats: list[str], size: float = 40.0, split: 
     log(f"font {px}px, train {tw}x{th} at ({x},{y}), cost {sc:.3f}, "
         f"faces {[[round(v) for v in f] for f in faces]}")
     return t, {"px": px, "beats": beats, "face": face, "mouth": mouth, "cost": sc,
-               "person": person,
+               "person": person, "cost_map": cost,
                "arrangement": arrangement, "fits": best is not None}
 
 

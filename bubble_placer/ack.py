@@ -42,6 +42,7 @@ CHIN_DEPTH = 0.6     # the zone under the speaker's own face, in face heights, t
 CHIN_DISCOUNT = 0.7  # share of body and below-mouth cost forgiven there (prod 2026-12-03)
 AVOID_W = 20.0  # cost per covered fraction of the balloon over an "avoid" shape: weighted, not banned,
                 # because sometimes there is no other room (operator, 2026-11-23)
+TRACE = None   # set to a list to record every candidate: (line, width index, cx, cy, cost) — scripts/explain.py
 BUSY_W = 3.0    # cost per unit of picture detail covered (0..1); tuned on history 2026-11-22
 FLAT_RATIO, FLAT_W = 2.5, 0.8  # width:height past which a balloon pays, per unit; 0.5 let a one-line
 #   banner beat a two-line balloon once long tails paid (Paris replay, 2026-12-03)
@@ -739,6 +740,8 @@ def _auto_place_faces(entries, slot_w, slot_h, bubble_space, reading_direction, 
                             if any(_inside(r, (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) for t in (0.3, 0.5, 0.7, 0.9)):
                                 cost += TAIL_CROSS_W
                                 break
+                        if TRACE is not None:
+                            TRACE.append((idx, wi, cx, cy, cost))
                         if best is None or cost < best[0]:
                             best = (cost, cx, cy, ex, ey, wpx)
             if best is None:

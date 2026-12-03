@@ -1,6 +1,6 @@
 # bubble-placer
 
-Site with examples: https://tggo.github.io/bubbler/
+Site with examples: https://tggo.github.io/bubbler/ · step by step under the hood: https://tggo.github.io/bubbler/how.html
 
 Letters speech balloons onto unlettered comic art. You give it a finished panel (or page) and
 the dialogue; it gives back the same art with balloons drawn in.
