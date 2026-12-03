@@ -68,8 +68,7 @@
 
   <h2>Run it</h2>
 <pre><code>git clone https://github.com/tggo/bubbler && cd bubbler
-docker build -t bubbler .
-docker run -p 8021:8021 -v /path/to/face_yolov8m.pt:/app/models/face_yolov8m.pt:ro bubbler
+make run-cpu FACE=/path/to/face_yolov8m.pt     # or make run-gpu
 # open http://localhost:8021/</code></pre>
 <p>Or without Docker:</p>
 <pre><code>pip install -r requirements.txt
