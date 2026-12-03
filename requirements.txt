@@ -1,0 +1,13 @@
+# Core: lettering a panel (bubble_placer.panel / letter_page / trains)
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=10.0
+fonttools>=4.40
+ultralytics>=8.1          # face detector (models/face_yolov8m.pt)
+torch>=2.1
+# HTTP service (service/server.py)
+aiohttp>=3.9
+# Optional: Magi labelling, dataset prep, model download (scripts/magi_label.py, fetch_models.py)
+transformers>=4.40
+huggingface_hub>=0.20
+requests>=2.31

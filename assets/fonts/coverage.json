@@ -1,0 +1,266 @@
+[
+ {
+  "family": "Bangers",
+  "path": "assets/fonts/Bangers.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Luckiest Guy",
+  "path": "assets/fonts/LuckiestGuy.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Permanent Marker",
+  "path": "assets/fonts/PermanentMarker.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Comic Neue",
+  "path": "assets/fonts/ComicNeue.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Patrick Hand",
+  "path": "assets/fonts/PatrickHand.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Architects Daughter",
+  "path": "assets/fonts/ArchitectsDaughter.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Gloria Hallelujah",
+  "path": "assets/fonts/GloriaHallelujah.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Shadows Into Light",
+  "path": "assets/fonts/ShadowsIntoLight.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Indie Flower",
+  "path": "assets/fonts/IndieFlower.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Rock Salt",
+  "path": "assets/fonts/RockSalt.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Caveat",
+  "path": "assets/fonts/Caveat.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Amatic SC",
+  "path": "assets/fonts/AmaticSC.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Neucha",
+  "path": "assets/fonts/Neucha.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Marck Script",
+  "path": "assets/fonts/MarckScript.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Bad Script",
+  "path": "assets/fonts/BadScript.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Pacifico",
+  "path": "assets/fonts/Pacifico.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Underdog",
+  "path": "assets/fonts/Underdog.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Ruslan Display",
+  "path": "assets/fonts/RuslanDisplay.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Baloo 2",
+  "path": "assets/fonts/Baloo2.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Fredoka",
+  "path": "assets/fonts/Fredoka.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Bungee",
+  "path": "assets/fonts/Bungee.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Chewy",
+  "path": "assets/fonts/Chewy.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Titan One",
+  "path": "assets/fonts/TitanOne.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Anton",
+  "path": "assets/fonts/Anton.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Oswald",
+  "path": "assets/fonts/Oswald.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Archivo Black",
+  "path": "assets/fonts/ArchivoBlack.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Alfa Slab One",
+  "path": "assets/fonts/AlfaSlabOne.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Rubik",
+  "path": "assets/fonts/Rubik.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "PT Sans",
+  "path": "assets/fonts/PTSans.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Montserrat",
+  "path": "assets/fonts/Montserrat.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Balsamiq Sans",
+  "path": "assets/fonts/BalsamiqSans.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Comfortaa",
+  "path": "assets/fonts/Comfortaa.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Yeseva One",
+  "path": "assets/fonts/YesevaOne.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Play",
+  "path": "assets/fonts/Play.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Exo 2",
+  "path": "assets/fonts/Exo2.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Alumni Sans",
+  "path": "assets/fonts/AlumniSans.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Unbounded",
+  "path": "assets/fonts/Unbounded.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Kelly Slab",
+  "path": "assets/fonts/KellySlab.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Press Start 2P",
+  "path": "assets/fonts/PressStart2P.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Podkova",
+  "path": "assets/fonts/Podkova.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Stalinist One",
+  "path": "assets/fonts/StalinistOne.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Tenor Sans",
+  "path": "assets/fonts/TenorSans.ttf",
+  "latin": true,
+  "ukrainian": true
+ },
+ {
+  "family": "Jost",
+  "path": "assets/fonts/Jost.ttf",
+  "latin": true,
+  "ukrainian": false
+ },
+ {
+  "family": "Manrope",
+  "path": "assets/fonts/Manrope.ttf",
+  "latin": true,
+  "ukrainian": true
+ }
+]

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bubble — леттеринг панелі</title>
+<style>
+  :root { --bg:#14161a; --card:#1d2026; --line:#2c3038; --fg:#e8e6e1; --dim:#9a9ea8; --acc:#e8833a; --err:#e5484d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: var(--dim); margin: 0 0 20px; }
+  .sub a { color: var(--acc); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; color: var(--dim); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  label { display:block; font-size: 13px; color: var(--dim); margin: 10px 0 4px; }
+  input, select, button { font: inherit; color: var(--fg); background: #111317; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type=text], input[type=password] { width: 100%; }
+  button { cursor: pointer; }
+  button.primary { background: var(--acc); border-color: var(--acc); color: #14161a; font-weight: 700; width: 100%; padding: 12px; margin-top: 14px; }
+  button.primary:disabled { opacity: .5; cursor: wait; }
+  .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 24px; text-align: center; color: var(--dim); cursor: pointer; }
+  .drop.over { border-color: var(--acc); color: var(--fg); }
+  .stage { position: relative; display: none; margin: 10px auto 0; width: fit-content; max-width: 100%; }
+  .stage img { max-width: 100%; max-height: 60vh; display: block; border-radius: 8px; cursor: crosshair; }
+  .pin { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--acc);
+         color: #14161a; font-weight: 800; font-size: 13px; display: grid; place-items: center; pointer-events: none;
+         box-shadow: 0 0 0 3px rgba(0,0,0,.5); }
+  .box { position: absolute; border: 2px dashed var(--err); background: rgba(255,80,80,.15); border-radius: 4px; pointer-events: none; }
+  .shapes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .shapes polygon { fill: rgba(255,80,80,.15); stroke: var(--err); stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+  .shapes polyline { fill: none; stroke: var(--err); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .shapes circle { fill: var(--err); }
+  .del { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border-radius: 50%;
+         background: var(--err); color: #fff; border: 0; font-size: 13px; }
+  .box button { position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+         background: var(--err); color: #fff; border: 0; font-size: 13px; pointer-events: auto; }
+  .modes { display: flex; gap: 6px; margin-top: 10px; }
+  .modes button { flex: 1; padding: 6px; font-size: 13px; }
+  @media (max-width: 420px) { .modes { flex-direction: column; } }
+  .modes button.on { background: var(--acc); color: #14161a; font-weight: 700; }
+  .stage.avoid img { cursor: cell; touch-action: none; }   /* else a touch drag scrolls the page and fires pointercancel */
+  .line { display: grid; grid-template-columns: 28px 90px 1fr 100px auto 32px; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .line.sel { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+  .line .n { width: 26px; height: 26px; border-radius: 50%; background: #2c3038; display: grid; place-items: center; font-size: 13px; cursor: pointer; }
+  .line .n.has { background: var(--acc); color: #14161a; font-weight: 800; }
+  .line input, .line select { width: 100%; padding: 6px 8px; }
+  .line .obj { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--dim); white-space: nowrap; cursor: pointer; }
+  .line .obj input { width: auto; padding: 0; margin: 0; }
+  @media (max-width: 520px) { .line { grid-template-columns: 28px 1fr 32px; } .line .who, .line .txt, .line .kind, .line .obj { grid-column: 2 / 3; } .line > button { grid-column: 3; grid-row: 1; } .line .obj { min-height: 32px; } }
+  .hint { font-size: 13px; color: var(--dim); margin: 6px 0 0; }
+  .row { display: flex; gap: 10px; } .row > div { flex: 1; min-width: 0; } .row select { width: 100%; }
+  #out img { max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 8px; display: block; }
+  #out .empty { color: var(--dim); text-align: center; padding: 60px 10px; border: 1px dashed var(--line); border-radius: 10px; }
+  .err { color: var(--err); margin-top: 10px; white-space: pre-wrap; }
+  .meta { font-size: 13px; color: var(--dim); margin-top: 8px; }
+  .dl { display: inline-block; margin-top: 10px; color: var(--acc); }
+  details { margin-top: 12px; } summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+  pre { background: #111317; padding: 10px; border-radius: 8px; overflow: auto; font-size: 12px; }
+  #tokrow { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>bubble</h1>
+  <p class="sub">Закинь готову панель коміксу без тексту, впиши репліки — сервіс сам поставить бабли, а хвости направить у роти мовців. Для програм і ллмок: <a href="/llms.md">/llms.md</a>. Попередні запити й оцінки: <a href="/history">/history</a>.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Панель</h2>
+      <div class="drop" id="drop">Перетягни сюди картинку або натисни, щоб вибрати<br><small>PNG / JPEG, одна панель, до 4096 px</small></div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="stage" id="stage"><img id="preview" alt="панель" draggable="false"></div>
+      <div class="modes" id="modes" hidden>
+        <button type="button" data-m="pin" class="on">● Мовець: клік по голові</button>
+        <button type="button" data-m="avoid">▭ Не закривати: рамка або точки</button>
+      </div>
+      <p class="hint" id="pinhint" hidden>Необов'язково. <b>Мовець</b>: вибери рядок (кружечок з номером) і клікни по голові мовця. Без цього мовці беруть обличчя зліва направо в порядку, як вперше говорять. <b>Не закривати</b>: потягни мишкою — рамка; або клікай точки по контуру предмета, а замкни подвійним кліком чи кліком у першу точку (Esc скасовує). Бабл намагається туди не лізти, але може, якщо більше нема місця; обличчя й людей сервіс обходить сам. ✕ прибирає форму.</p>
+
+      <h2 style="margin-top:20px">2. Репліки</h2>
+      <div id="lines"></div>
+      <button id="add" type="button">+ репліка</button>
+
+      <div class="row" style="margin-top:6px">
+        <div><label for="placer">Розміщення</label>
+          <select id="placer"><option value="ack">ack (зазвичай краще)</option><option value="bp">bp (альтернатива)</option></select></div>
+        <div><label for="font">Шрифт</label><select id="font"></select></div>
+      </div>
+      <div id="tokrow"><label for="token">Токен (потрібен поза домашньою мережею)</label>
+        <input type="password" id="token" autocomplete="off"></div>
+      <button class="primary" id="go" type="button" disabled>Поставити бабли</button>
+      <div class="err" id="err"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Результат</h2>
+      <div id="out"><div class="empty">Тут з'явиться панель з баблами</div></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const KINDS = [["speech","мова"],["shout","крик"],["whisper","шепіт"],["free","без бабла"],["thought","думка"],["caption","підпис"]];
+let file = null, lines = [], sel = 0, mode = "pin", avoid = [], poly = [];
+
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+
+function addLine(speaker = "", text = "", kind = "speech") {
+  lines.push({speaker, text, kind, at: null, object: false}); sel = lines.length - 1; draw();
+}
+function draw() {
+  const box = $("#lines"); box.innerHTML = "";
+  lines.forEach((l, i) => {
+    const d = document.createElement("div"); d.className = "line" + (i === sel ? " sel" : "");
+    d.innerHTML = `<div class="n ${l.at ? "has" : ""}" title="вибрати й клікнути по мовцю">${i + 1}</div>
+      <input class="who" placeholder="хто" value="${esc(l.speaker)}">
+      <input class="txt" placeholder="репліка" value="${esc(l.text)}">
+      <select class="kind">${KINDS.map(([v, t]) => `<option value="${v}" ${v === l.kind ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <label class="obj" title="говорить річ (лампа, телефон): облич не шукаю, хвіст іде до точки, бабл може стати поруч"><input type="checkbox" ${l.object ? "checked" : ""}> предмет</label>
+      <button type="button" title="прибрати">✕</button>`;
+    d.querySelector(".n").onclick = () => { if (sel === i && l.at) l.at = null; sel = i; draw(); };
+    d.querySelector(".who").oninput = e => l.speaker = e.target.value;
+    d.querySelector(".txt").oninput = e => { l.text = e.target.value; ready(); };
+    d.querySelector(".txt").onfocus = () => { if (sel !== i) { sel = i; mark(); } };
+    d.querySelector(".kind").onchange = e => l.kind = e.target.value;
+    d.querySelector(".obj input").onchange = e => l.object = e.target.checked;
+    d.querySelector("button").onclick = () => { lines.splice(i, 1); sel = Math.max(0, Math.min(sel, lines.length - 1)); draw(); };
+    box.appendChild(d);
+  });
+  pins(); ready();
+}
+function mark() { document.querySelectorAll(".line").forEach((d, i) => d.classList.toggle("sel", i === sel)); }
+function pins() {
+  document.querySelectorAll(".pin").forEach(p => p.remove());
+  lines.forEach((l, i) => { if (!l.at) return;
+    const p = document.createElement("div"); p.className = "pin"; p.textContent = i + 1;
+    p.style.left = (l.at[0] * 100) + "%"; p.style.top = (l.at[1] * 100) + "%"; $("#stage").appendChild(p); });
+}
+// avoid: rects [x0, y0, x1, y1] or polygons [[x, y], ...], fractions of the panel
+function ptsOf(a) { return typeof a[0] === "number" ? [[a[0], a[1]], [a[2], a[1]], [a[2], a[3]], [a[0], a[3]]] : a; }
+function boxes() {
+  document.querySelectorAll(".shapes, .del").forEach(b => b.remove());
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "shapes"); svg.setAttribute("viewBox", "0 0 1 1"); svg.setAttribute("preserveAspectRatio", "none");
+  avoid.forEach((a, i) => {
+    const pts = ptsOf(a), g = document.createElementNS(ns, "polygon");
+    g.setAttribute("points", pts.map(p => p.join(",")).join(" ")); svg.appendChild(g);
+    const x = document.createElement("button"); x.type = "button"; x.className = "del"; x.textContent = "✕"; x.title = "прибрати";
+    x.style.left = Math.min(0.97, Math.max(...pts.map(p => p[0]))) * 100 + "%"; x.style.top = Math.max(0.03, Math.min(...pts.map(p => p[1]))) * 100 + "%";   // keep inside the picture
+    x.onclick = () => { avoid.splice(i, 1); boxes(); }; $("#stage").appendChild(x);
+  });
+  if (poly.length) {   // the polygon being drawn
+    const l = document.createElementNS(ns, "polyline"); l.setAttribute("points", poly.map(p => p.join(",")).join(" ")); svg.appendChild(l);
+  }
+  $("#stage").appendChild(svg);
+  if (poly.length) {   // dots in px so they stay round on a stretched viewBox
+    poly.forEach((p, k) => { const d = document.createElement("div"); d.className = "del"; d.style.pointerEvents = "none";
+      Object.assign(d.style, {left: p[0] * 100 + "%", top: p[1] * 100 + "%", width: k ? "8px" : "14px", height: k ? "8px" : "14px",
+        margin: k ? "-4px 0 0 -4px" : "-7px 0 0 -7px"}); $("#stage").appendChild(d); });
+  }
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function ready() { $("#go").disabled = !file || !lines.some(l => l.text.trim()); }
+
+function setFile(f) {
+  if (!f || !f.type.startsWith("image/")) return;
+  file = f; $("#preview").src = URL.createObjectURL(f);
+  $("#stage").style.display = "block"; $("#drop").style.display = "none"; $("#pinhint").hidden = false;
+  $("#modes").hidden = false; lines.forEach(l => l.at = null); avoid = []; poly = []; boxes(); draw();
+}
+$("#drop").onclick = () => $("#file").click();
+$("#file").onchange = e => setFile(e.target.files[0]);
+["dragover", "dragenter"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
+$("#drop").addEventListener("drop", e => setFile(e.dataTransfer.files[0]));
+document.addEventListener("paste", e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/")); if (it) setFile(it.getAsFile()); });
+$("#preview").onclick = e => {
+  if (mode !== "pin" || !lines[sel]) return;
+  const r = e.target.getBoundingClientRect();
+  lines[sel].at = [+((e.clientX - r.left) / r.width).toFixed(3), +((e.clientY - r.top) / r.height).toFixed(3)];
+  if (sel < lines.length - 1) sel++;
+  draw();
+};
+$("#add").onclick = () => addLine();
+document.querySelectorAll("#modes button").forEach(b => b.onclick = () => {
+  mode = b.dataset.m; poly = []; boxes(); document.querySelectorAll("#modes button").forEach(x => x.classList.toggle("on", x === b));
+  $("#stage").classList.toggle("avoid", mode === "avoid");
+});
+// drag a rectangle on the picture: an object balloons must not cover (fractions of the panel)
+let dragFrom = null, ghost = null;
+function frac(e) { const r = $("#preview").getBoundingClientRect();
+  return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; }
+function rectOf(a, b) { return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])].map(v => +v.toFixed(3)); }
+$("#preview").addEventListener("pointerdown", e => {
+  if (mode !== "avoid" || e.button > 0) return;
+  e.preventDefault(); $("#preview").setPointerCapture(e.pointerId); dragFrom = frac(e);
+  ghost = document.createElement("div"); ghost.className = "box"; $("#stage").appendChild(ghost);
+});
+$("#preview").addEventListener("pointermove", e => {
+  if (!dragFrom) return; const r = rectOf(dragFrom, frac(e));
+  Object.assign(ghost.style, {left: r[0] * 100 + "%", top: r[1] * 100 + "%", width: (r[2] - r[0]) * 100 + "%", height: (r[3] - r[1]) * 100 + "%"});
+});
+$("#preview").addEventListener("pointerup", e => {
+  if (!dragFrom) return; const r = rectOf(dragFrom, frac(e)); dragFrom = null; ghost.remove();
+  if (r[2] - r[0] > 0.01 && r[3] - r[1] > 0.01) { poly = []; avoid.push(r); boxes(); return; }
+  // a click, not a drag: one polygon point; a click on the first point closes it
+  const p = frac(e).map(v => +v.toFixed(3));
+  if (poly.length >= 3 && Math.hypot(p[0] - poly[0][0], p[1] - poly[0][1]) < 0.025) closePoly(); else poly.push(p);
+  boxes();
+});
+$("#preview").addEventListener("pointercancel", () => { dragFrom = null; if (ghost) ghost.remove(); });
+function closePoly() { if (poly.length >= 3) avoid.push(poly); poly = []; boxes(); }
+$("#preview").addEventListener("dblclick", e => { if (mode !== "avoid") return; e.preventDefault();
+  poly = poly.filter((p, k) => k === 0 || Math.hypot(p[0] - poly[k - 1][0], p[1] - poly[k - 1][1]) > 0.005);   // dblclick added a dup
+  closePoly(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && poly.length) { poly = []; boxes(); } });
+$("#token").value = load("bubble_token");
+$("#token").oninput = e => store("bubble_token", e.target.value);
+$("#placer").value = load("bubble_placer") || "ack";
+$("#placer").onchange = e => store("bubble_placer", e.target.value);
+
+$("#go").onclick = async () => {
+  $("#err").textContent = ""; $("#go").disabled = true; $("#go").textContent = "Ставлю бабли…";
+  const script = { placer: $("#placer").value, font: $("#font").value,
+    lines: lines.filter(l => l.text.trim()).map(l => { const o = {speaker: l.speaker || "?", text: l.text.trim(), kind: l.kind}; if (l.at) o.at = l.at; if (l.object) o.object = true; return o; }) };
+  if (avoid.length) script.avoid = avoid;
+  const fd = new FormData(); fd.append("image", file); fd.append("script", JSON.stringify(script));
+  const headers = {}; const t = $("#token").value.trim(); if (t) headers.Authorization = "Bearer " + t;
+  try {
+    const r = await fetch("/letter?format=json", {method: "POST", body: fd, headers});
+    const d = await r.json().catch(() => ({error: "HTTP " + r.status}));
+    if (r.status === 401) { $("#tokrow").style.display = "block"; throw new Error("Поза домашньою мережею потрібен токен — впиши його вище."); }
+    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    const src = "data:image/png;base64," + d.image, L = d.layout;
+    const miss = (L.speakers || []).filter(s => !s).length;
+    $("#out").innerHTML = `<img src="${src}" alt="результат">
+      <div class="meta">${L.placer} · ${L.font} · облич знайдено: ${L.faces.length} · ${L.ms} мс
+      ${miss ? `<br>Для ${miss} репліки не знайшлося обличчя — постав точку на мовці кліком по картинці.` : ""}</div>
+      <a class="dl" href="${src}" download="bubble.png">Завантажити PNG</a>
+      <details><summary>layout (координати баблів і хвостів)</summary><pre>${esc(JSON.stringify(L, null, 1))}</pre></details>`;
+  } catch (e) { $("#err").textContent = e.message; }
+  $("#go").textContent = "Поставити бабли"; ready();
+};
+
+fetch("/health").then(r => r.json()).then(d => {
+  const f = load("bubble_font") || "ComicNeue";
+  $("#font").innerHTML = d.fonts.map(n => `<option ${n === f ? "selected" : ""}>${n}</option>`).join("");
+  $("#font").onchange = e => store("bubble_font", e.target.value);
+}).catch(() => {});
+if (load("bubble_token")) $("#tokrow").style.display = "block";
+addLine("A", "");
+</script>
+</body>
+</html>

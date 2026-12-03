@@ -1,0 +1,96 @@
+{
+ "cast": {
+  "АЛЕКС": "tall woman in a black turtleneck sweater and jeans, long auburn hair",
+  "СОНЯ": "shorter woman with a messy blonde bun in an oversized red hoodie"
+ },
+ "speaker_styles": {
+  "СОНЯ": "loud"
+ },
+ "styles": {
+  "default": {
+   "fill": [
+    255,
+    255,
+    255
+   ],
+   "ink": [
+    24,
+    24,
+    24
+   ],
+   "text_ink": [
+    18,
+    18,
+    18
+   ],
+   "stroke_frac": 0.006,
+   "wobble": 0.022,
+   "tail_curve": 0.3,
+   "font": "assets/fonts/BalsamiqSans.ttf"
+  },
+  "loud": {
+   "fill": [
+    255,
+    255,
+    255
+   ],
+   "ink": [
+    24,
+    24,
+    24
+   ],
+   "text_ink": [
+    18,
+    18,
+    18
+   ],
+   "stroke_frac": 0.01,
+   "wobble": 0.055,
+   "tail_curve": 0.42,
+   "font": "assets/fonts/Caveat.ttf"
+  },
+  "caption": {
+   "fill": [
+    246,
+    244,
+    236
+   ],
+   "ink": [
+    40,
+    40,
+    40
+   ],
+   "text_ink": [
+    30,
+    30,
+    30
+   ],
+   "stroke_frac": 0.005,
+   "wobble": 0.0,
+   "tail_curve": 0.0,
+   "font": "assets/fonts/Neucha.ttf"
+  }
+ },
+ "lines": [
+  {
+   "caption": true,
+   "text": "Пів на першу ночі."
+  },
+  {
+   "speaker": "АЛЕКС",
+   "text": "Я лишила ключі всередині."
+  },
+  {
+   "speaker": "АЛЕКС",
+   "text": "Обидва комплекти."
+  },
+  {
+   "speaker": "СОНЯ",
+   "text": "А я вже думала, що це тільки я так умію!"
+  },
+  {
+   "caption": true,
+   "text": "Двері зачинились самі. Як завжди."
+  }
+ ]
+}

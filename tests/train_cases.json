@@ -1,0 +1,159 @@
+{
+ "split": [
+  {
+   "text": "Hi, I admit that while trying on my collars to make the drawigs, I played around a bit. Putting them on turns me on instantly!!!",
+   "beats": [
+    "Hi,",
+    "I admit that while trying on my collars to make the drawigs,",
+    "I played around a bit.",
+    "Putting them on turns me on instantly!!!"
+   ],
+   "why": "the reference train, as its letterer split it"
+  },
+  {
+   "text": "Hey, I told myself just one glass tonight. That was two glasses ago. Don't judge me. Okay?",
+   "beats": [
+    "Hey,",
+    "I told myself just one glass tonight.",
+    "That was two glasses ago.",
+    "Don't judge me. Okay?"
+   ],
+   "why": "opener alone; a one-word sentence joins the beat before it"
+  },
+  {
+   "text": "You know what the worst part is? I actually liked the drawings, and I kept wearing the collar long after I had finished sketching it because it felt like it belonged there.",
+   "beats": [
+    "You know what the worst part is?",
+    "I actually liked the drawings,",
+    "and I kept wearing the collar long after I had finished sketching it",
+    "because it felt like it belonged there."
+   ],
+   "why": "never cut mid-phrase ('long | after'): a block a little over budget beats that"
+  },
+  {
+   "text": "Well, look, I never said I was good at this — I said I would try, and trying is exactly what I am doing right now whether you like it or not!",
+   "beats": [
+    "Well, look,",
+    "I never said I was good at this — I said I would try,",
+    "and trying is exactly what I am doing right now",
+    "whether you like it or not!"
+   ],
+   "why": "two-word opener; 'whether' starts a clause"
+  }
+ ],
+ "auto": [
+  {
+   "text": "Don't judge me, okay?",
+   "beats": 1,
+   "why": "fits one block: auto must not split"
+  },
+  {
+   "text": "Hi, I admit that while trying on my collars to make the drawigs, I played around a bit. Putting them on turns me on instantly!!!",
+   "beats": 4,
+   "why": "too long for one block: auto splits unasked"
+  }
+ ],
+ "shape": {
+  "mask": "tests/train_ref_mask.png",
+  "min_iou": 0.88,
+  "why": "our drawing of the reference layout against the reference's own fill (0.906 when frozen)"
+ },
+ "pages": [
+  {
+   "page": "lettered/wine_glass.png",
+   "text": "Don't judge me, okay?"
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "text": "Hey, I told myself just one glass tonight. That was two glasses ago. Don't judge me. Okay?"
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "text": "You know what the worst part is? I actually liked the drawings, and I kept wearing the collar long after I had finished sketching it because it felt like it belonged there."
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "why": "1 paragraph, long, well punctuated",
+   "text": "I wasn't going to open this bottle until Friday, but the week had other plans, and honestly the week can take it up with me later. First my boss moved the deadline, then the heating broke, and then my sister called to ask if I could look after her cat for a month."
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "why": "1 paragraph, run-on, no punctuation to break at",
+   "text": "I just kept thinking that if I sat here long enough with this glass and the window open the whole stupid day would eventually just give up and leave me alone"
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "why": "2 paragraphs, medium",
+   "text": "So here is the thing. I don't actually like red wine all that much, I just like how the glass looks when the light comes through it.\n\nDon't tell anyone. They all think I'm sophisticated now, and I am not ready to give that up."
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "why": "2 paragraphs, both tiny — must stay two beats, not merge",
+   "text": "Hi.\n\nI've been waiting for you."
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "why": "3 paragraphs, short-to-medium",
+   "text": "Okay, story time. Last night I tried to cook dinner for the first time in months.\n\nThe pasta was fine. The sauce was fine. The smoke alarm disagreed, loudly, for about twenty minutes.\n\nSo tonight it's wine for dinner, and nobody gets to have an opinion about it."
+  },
+  {
+   "page": "lettered/wine_glass.png",
+   "why": "3 paragraphs, long — more than any one page should hold",
+   "text": "You want to know why I'm sitting on the floor? Because the couch is covered in laundry I promised myself I would fold on Sunday, and Sunday was a very long time ago.\n\nI did try. I folded exactly one shirt, decided it looked wrong, unfolded it, and then sat down here to think about where my life went sideways.\n\nThe answer, as far as I can tell, is somewhere between the second glass and the third, and I am still doing the research."
+  }
+ ],
+ "service": [
+  {
+   "page": "lettered/dialog_pair.png",
+   "why": "dialogue: a short line each, then her long speech as a train — it must read last",
+   "script": {
+    "font": "GloriaHallelujah",
+    "lines": [
+     {
+      "speaker": "A",
+      "text": "Hey!",
+      "at": [
+       0.33,
+       0.44
+      ]
+     },
+     {
+      "speaker": "B",
+      "text": "Yes",
+      "at": [
+       0.6,
+       0.31
+      ]
+     },
+     {
+      "speaker": "A",
+      "text": "I told myself just one glass tonight. That was two glasses ago. Don't judge me. Okay?",
+      "at": [
+       0.33,
+       0.44
+      ]
+     }
+    ]
+   },
+   "warn": false
+  },
+  {
+   "page": "lettered/dialog_pair.png",
+   "warn": true,
+   "why": "three long paragraphs: lettered anyway, but the layout warns to split across panels",
+   "script": {
+    "font": "GloriaHallelujah",
+    "lines": [
+     {
+      "speaker": "A",
+      "text": "You want to know why I'm sitting on the floor? Because the couch is covered in laundry I promised myself I would fold on Sunday, and Sunday was a very long time ago.\n\nI did try. I folded exactly one shirt, decided it looked wrong, unfolded it, and then sat down here to think about where my life went sideways.\n\nThe answer, as far as I can tell, is somewhere between the second glass and the third, and I am still doing the research.",
+      "at": [
+       0.33,
+       0.44
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

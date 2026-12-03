@@ -1,0 +1,28 @@
+{
+ "cast": {
+  "ALEX": "young woman with a dark bob, black turtleneck sweater",
+  "ЇЇ ХЛОПЕЦЬ": "tall man with tufty dark hair in a plain grey shirt"
+ },
+ "lines": [
+  {
+   "caption": true,
+   "text": "Кохання — це кухня, замала для двох."
+  },
+  {
+   "speaker": "ЇЇ ХЛОПЕЦЬ",
+   "text": "Там була інструкція."
+  },
+  {
+   "speaker": "ALEX",
+   "text": "Там було чотири інструкції."
+  },
+  {
+   "caption": true,
+   "text": "Кохання — це тримати драбину."
+  },
+  {
+   "caption": true,
+   "text": "Кохання — це звичайний вівторок."
+  }
+ ]
+}

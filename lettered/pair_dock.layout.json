@@ -1,0 +1,117 @@
+[
+ {
+  "index": 0,
+  "speaker": "NILS",
+  "text": "Nothing on any channel since four.",
+  "box": [
+   144.0,
+   233.0,
+   529.0,
+   360.0
+  ],
+  "tail": [
+   350.0112098503113,
+   377.82606936473843
+  ],
+  "speaker_box": [
+   127.2,
+   360.9,
+   545.3,
+   932.6
+  ],
+  "panel": 0,
+  "font_px": 34,
+  "lines": [
+   "Nothing on any",
+   "channel since four."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 1,
+  "speaker": "ODILE",
+  "text": "That is because you snapped the antenna.",
+  "box": [
+   1640.0,
+   582.0,
+   2035.0,
+   698.0
+  ],
+  "tail": [
+   1751.5615255880357,
+   427.9614598052025
+  ],
+  "speaker_box": [
+   1554.2,
+   207.7,
+   2006.5,
+   970.5
+  ],
+  "panel": 1,
+  "font_px": 31,
+  "lines": [
+   "That is because you",
+   "snapped the antenna."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 2,
+  "speaker": "NILS",
+  "text": "I did not snap it. The crate snapped it.",
+  "box": [
+   2291.0,
+   92.0,
+   2563.0,
+   271.0
+  ],
+  "tail": [
+   2627.256336288452,
+   330.4089254085063
+  ],
+  "speaker_box": [
+   2487.0482421875,
+   185.36134338378906,
+   2966.0591796875,
+   999.0
+  ],
+  "panel": 3,
+  "font_px": 32,
+  "lines": [
+   "I did not snap",
+   "it. The crate",
+   "snapped it."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 3,
+  "speaker": "ODILE",
+  "text": "Sit down. The fog lifts at seven either way.",
+  "box": [
+   3718.0,
+   554.0,
+   3987.0,
+   793.0
+  ],
+  "tail": [
+   3817.1765548896788,
+   314.7259605063438
+  ],
+  "speaker_box": [
+   3594.5,
+   145.8,
+   4054.0,
+   989.4
+  ],
+  "panel": 2,
+  "font_px": 32,
+  "lines": [
+   "Sit down. The",
+   "fog lifts at",
+   "seven either",
+   "way."
+  ],
+  "kind": "speech"
+ }
+]

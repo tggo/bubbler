@@ -1,0 +1,11 @@
+{
+ "cast": {"HER": "small round-headed cartoon woman with a short brown bob and a yellow dress",
+          "HIM": "small round-headed cartoon man with tufty dark hair and a blue shirt"},
+ "lines": [
+   {"caption": true, "text": "Love is... a kitchen too small for two."},
+   {"speaker": "HIM", "text": "There was a diagram."},
+   {"speaker": "HER", "text": "There were four diagrams."},
+   {"caption": true, "text": "Love is... holding the ladder."},
+   {"caption": true, "text": "Love is... an ordinary Tuesday."}
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "cast": {
+  "IVA": "young woman in a bright green raincoat, copper braid, round glasses",
+  "TEO": "heavyset older man, thick grey moustache, blue apron"
+ },
+ "lines": [
+  {
+   "speaker": "IVA",
+   "text": "You said the roof was safe."
+  },
+  {
+   "speaker": "TEO",
+   "text": "I said it was safe enough."
+  },
+  {
+   "speaker": "IVA",
+   "text": "Those are different words."
+  },
+  {
+   "speaker": "TEO",
+   "text": "They are. Mind the third step."
+  }
+ ],
+ "styles": {
+  "default": {
+   "fill": [
+    255,
+    255,
+    255
+   ],
+   "ink": [
+    0,
+    0,
+    0
+   ],
+   "text_ink": [
+    0,
+    0,
+    0
+   ],
+   "stroke_frac": 0.003973514549573096,
+   "wobble": 0.029367809728228125,
+   "glow": null,
+   "tail_curve": 0.3,
+   "font": "/System/Library/Fonts/Supplemental/ChalkboardSE.ttc",
+   "breakout": false,
+   "n": 2
+  },
+  "s1": {
+   "fill": [
+    102,
+    76,
+    60
+   ],
+   "ink": [
+    239,
+    214,
+    190
+   ],
+   "text_ink": [
+    239,
+    214,
+    190
+   ],
+   "stroke_frac": 0.01850677328366437,
+   "wobble": 0.0291670561189916,
+   "glow": null,
+   "tail_curve": 0.3,
+   "font": "/System/Library/Fonts/Supplemental/Comic Sans MS.ttf",
+   "breakout": false,
+   "n": 2
+  }
+ },
+ "speaker_styles": {
+  "TEO": "s1"
+ }
+}

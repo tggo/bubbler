@@ -1,0 +1,119 @@
+[
+ {
+  "index": 0,
+  "speaker": "IVA",
+  "text": "You said the roof was safe.",
+  "box": [
+   42.0,
+   124.0,
+   333.0,
+   243.0
+  ],
+  "tail": [
+   370.60803352832795,
+   217.09724485349653
+  ],
+  "speaker_box": [
+   234.5,
+   142.4,
+   568.0,
+   972.9
+  ],
+  "panel": 1,
+  "font_px": 34,
+  "lines": [
+   "You said the",
+   "roof was safe."
+  ],
+  "kind": "speech",
+  "style": "default"
+ },
+ {
+  "index": 1,
+  "speaker": "TEO",
+  "text": "I said it was safe enough.",
+  "box": [
+   1099.0,
+   68.0,
+   1358.0,
+   195.0
+  ],
+  "tail": [
+   1273.028724746704,
+   222.06354997253416
+  ],
+  "speaker_box": [
+   1041.3,
+   195.1,
+   1544.9,
+   1017.9
+  ],
+  "panel": 0,
+  "font_px": 34,
+  "lines": [
+   "I said it was",
+   "safe enough."
+  ],
+  "kind": "speech",
+  "style": "s1"
+ },
+ {
+  "index": 2,
+  "speaker": "IVA",
+  "text": "Those are different words.",
+  "box": [
+   2221.0,
+   572.0,
+   2417.0,
+   751.0
+  ],
+  "tail": [
+   2407.02286113739,
+   386.79752554564476
+  ],
+  "speaker_box": [
+   2165.21357421875,
+   132.09559631347656,
+   2694.81669921875,
+   1026.2
+  ],
+  "panel": 2,
+  "font_px": 34,
+  "lines": [
+   "Those are",
+   "different",
+   "words."
+  ],
+  "kind": "speech",
+  "style": "default"
+ },
+ {
+  "index": 3,
+  "speaker": "TEO",
+  "text": "They are. Mind the third step.",
+  "box": [
+   3621.0,
+   510.0,
+   3930.0,
+   637.0
+  ],
+  "tail": [
+   3435.3325531005858,
+   315.1959635529518
+  ],
+  "speaker_box": [
+   3153.5,
+   107.9,
+   3636.0,
+   1023.6
+  ],
+  "panel": 3,
+  "font_px": 34,
+  "lines": [
+   "They are. Mind",
+   "the third step."
+  ],
+  "kind": "speech",
+  "style": "s1"
+ }
+]

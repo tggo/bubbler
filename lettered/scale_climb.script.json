@@ -1,0 +1,13 @@
+{
+ "cast": {
+   "ODILE": "older woman, deeply tanned lined face, white cropped hair, faded navy peacoat",
+   "NILS": "lanky young man, ash-blond undercut, oversized fisherman's knit, orange headphones"
+ },
+ "lines": [
+   {"caption": true, "text": "The mast had been dead for eleven years."},
+   {"speaker": "ODILE", "text": "It is taller up close."},
+   {"speaker": "NILS", "text": "Everything is."},
+   {"caption": true, "text": "She had promised herself she would not watch."},
+   {"speaker": "ODILE", "text": "Three rungs is not a climb."}
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "boat_gag",
+ "title": "Не те",
+ "style": "1960s newspaper gag cartoon, flat limited colour, clean confident ink outline, simple shapes, minimal background, calm lake with a low horizon and distant grey hills, wholesome",
+ "character": "",
+ "negative": "nude, nudity, topless, bare chest, naked, sexual, lowres, worst quality, deformed, extra limbs, watermark, text, signature",
+ "panels": [
+  {"character": false, "text": "Panel 1. Wide shot at water level. A small pink rowing boat floats on a calm lake. A young woman in a black one-piece swimsuit lies asleep along the boat, her head on her folded arms at the stern. At the other end of the boat a bald man lies flat, so only the smooth sunlit top of his bald head shows above the wooden edge like a pale round shape. In the water in the foreground, a young man with wet dark hair, only his head above the surface, grins as he stares at that pale round shape."},
+  {"character": false, "text": "Panel 2. Close shot from outside the boat at water level. The young man with wet dark hair floats against the pink hull, chin at the waterline, eyes wide and delighted. One dripping arm is raised out of the water, hand reaching over the wooden edge of the boat, thumb and finger pinched together, towards the pale bald head that shows just above the edge. The woman sleeps further along, unaware."},
+  {"character": false, "text": "Panel 3. Medium shot of the boat. A bald older man in round glasses and a white singlet has shot bolt upright inside the boat, mouth wide open roaring, one hand clapped to the top of his head. Beside him the young woman in the black swimsuit has sat up and stares down over the side with flat disbelief. Below them in the water, the young man's face is frozen in horror with his hand still in the air."},
+  {"character": false, "text": "Panel 4. Wide shot. The young man swims away from the boat as fast as he can, spray behind him, looking back over his shoulder in panic. Behind him the small pink boat, the bald man standing and shaking his fist, the young woman doubled over laughing."}
+ ]
+}

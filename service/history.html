@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bubble — історія</title>
+<style>
+  :root { --bg: #16181c; --card: #1e2126; --line: #2e323a; --fg: #e6e6e6; --dim: #9aa0a8; --acc: #e8793a;
+          --good: #4caf7a; --bad: #e05555; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: var(--dim); margin: 0 0 16px; }
+  a { color: var(--acc); }
+  .bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; color: var(--dim); font-size: 14px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .card.good { border-color: var(--good); } .card.bad { border-color: var(--bad); }
+  .card img { width: 100%; max-height: 420px; object-fit: contain; background: #111317; border-radius: 8px; cursor: zoom-in; }
+  .meta { font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .lines { font-size: 14px; margin: 0; padding-left: 18px; }
+  .lines small { color: var(--dim); }
+  .err { color: var(--bad); font-size: 13px; }
+  .rate { display: flex; gap: 6px; }
+  .rate button { flex: 1; padding: 6px; border-radius: 8px; border: 1px solid var(--line); background: #2a2e35; color: var(--fg); cursor: pointer; font-size: 14px; }
+  .rate button.on.g { background: var(--good); color: #10140f; border-color: var(--good); }
+  .rate button.on.b { background: var(--bad); color: #fff; border-color: var(--bad); }
+  textarea { width: 100%; min-height: 60px; resize: vertical; background: #111317; color: var(--fg); border: 1px solid var(--line);
+             border-radius: 8px; padding: 8px; font: inherit; font-size: 14px; }
+  .saved { font-size: 12px; color: var(--dim); min-height: 1em; }
+  #more { display: block; margin: 20px auto 0; padding: 10px 22px; border-radius: 8px; border: 1px solid var(--line); background: #2a2e35; color: var(--fg); cursor: pointer; }
+  label { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Історія</h1>
+  <p class="sub">Кожен запит до сервісу. Постав 👍/👎 і напиши, що не так. Оцінка зберігається поруч із записом (<code>review.json</code>) і йде в eval. <a href="/">← спробувати</a></p>
+  <div class="bar">
+    <label><input type="checkbox" id="unrated"> тільки без оцінки</label>
+    <span id="count"></span>
+  </div>
+  <div class="list" id="list"></div>
+  <button id="more" type="button">Ще</button>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let last = "", shown = 0;
+const KIND = {speech: "мова", shout: "крик", whisper: "шепіт", free: "без бабла", thought: "думка", caption: "підпис", narration: "підпис"};
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function save(e, card, patch) {
+  e.review = Object.assign({rating: null, comment: ""}, e.review || {}, patch);
+  const st = card.querySelector(".saved"); st.textContent = "зберігаю…";
+  try {
+    const r = await fetch(`/api/history/${e.id}/review`, {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({rating: e.review.rating, comment: e.review.comment})});
+    if (!r.ok) throw new Error((await r.json()).error || r.status);
+    st.textContent = "збережено";
+  } catch (err) { st.textContent = "не збереглось: " + err.message; }
+  paint(e, card);
+}
+function paint(e, card) {
+  const r = e.review?.rating;
+  card.classList.toggle("good", r === "good"); card.classList.toggle("bad", r === "bad");
+  card.querySelector(".g").classList.toggle("on", r === "good");
+  card.querySelector(".b").classList.toggle("on", r === "bad");
+}
+function render(e) {
+  const card = document.createElement("div"); card.className = "card";
+  const sc = e.script || {};
+  const img = e.has_output ? "output.png" : e.input;
+  const lines = (sc.lines || []).map(l => `<li>${esc(l.text)} <small>${esc(l.speaker)} · ${KIND[l.kind] || "мова"}${l.at ? " · клік" : ""}${l.object ? " · предмет" : ""}</small></li>`).join("");
+  card.innerHTML = `
+    <img loading="lazy" src="/history/${e.id}/${img}" alt="">
+    <div class="meta"><span>${esc(e.id)}</span><span>${esc(e.revision || "?")} · ${esc(sc.placer || "ack")} · облич: ${e.faces}${sc.avoid ? " · avoid: " + sc.avoid.length : ""}</span></div>
+    ${e.error ? `<div class="err">${esc(e.error)}</div>` : ""}
+    <ol class="lines">${lines}</ol>
+    <div class="rate"><button type="button" class="g">👍 добре</button><button type="button" class="b">👎 погано</button></div>
+    <textarea placeholder="що не так / що добре"></textarea>
+    <div class="saved"></div>`;
+  card.querySelector("img").onclick = () => window.open(`/history/${e.id}/${img}`, "_blank");
+  card.querySelector(".g").onclick = () => save(e, card, {rating: e.review?.rating === "good" ? null : "good"});
+  card.querySelector(".b").onclick = () => save(e, card, {rating: e.review?.rating === "bad" ? null : "bad"});
+  const ta = card.querySelector("textarea"); ta.value = e.review?.comment || "";
+  ta.onblur = () => { if (ta.value !== (e.review?.comment || "")) save(e, card, {comment: ta.value}); };
+  paint(e, card);
+  return card;
+}
+async function more() {
+  $("#more").disabled = true;
+  const r = await fetch(`/api/history?limit=30${last ? "&before=" + encodeURIComponent(last) : ""}`);
+  if (!r.ok) { $("#count").textContent = r.status === 401 ? "Історія доступна лише з домашньої мережі." : "помилка " + r.status; return; }
+  const items = await r.json();
+  const only = $("#unrated").checked;
+  for (const e of items) { if (only && e.review?.rating) continue; $("#list").appendChild(render(e)); shown++; }
+  if (items.length) last = items[items.length - 1].id;
+  $("#count").textContent = `показано: ${shown}`;
+  $("#more").disabled = items.length < 30; $("#more").textContent = items.length < 30 ? "це все" : "Ще";
+}
+$("#more").onclick = more;
+$("#unrated").onchange = () => { $("#list").innerHTML = ""; last = ""; shown = 0; more(); };
+more();
+</script>
+</body>
+</html>

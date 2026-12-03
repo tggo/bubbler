@@ -1,0 +1,96 @@
+{
+ "cast": {
+  "АЛЕКС": "young woman in a black one-piece swimsuit in a small pink boat",
+  "ПЛАВЕЦЬ": "man in the water with wet hair, only his head above the surface",
+  "ЧОЛОВІК": "heavyset bald older man in round glasses"
+ },
+ "speaker_styles": {
+  "ПЛАВЕЦЬ": "loud",
+  "ЧОЛОВІК": "loud"
+ },
+ "styles": {
+  "default": {
+   "fill": [
+    255,
+    255,
+    255
+   ],
+   "ink": [
+    24,
+    24,
+    24
+   ],
+   "text_ink": [
+    18,
+    18,
+    18
+   ],
+   "stroke_frac": 0.006,
+   "wobble": 0.024,
+   "tail_curve": 0.3,
+   "font": "assets/fonts/BalsamiqSans.ttf"
+  },
+  "loud": {
+   "fill": [
+    255,
+    255,
+    255
+   ],
+   "ink": [
+    20,
+    20,
+    20
+   ],
+   "text_ink": [
+    16,
+    16,
+    16
+   ],
+   "stroke_frac": 0.011,
+   "wobble": 0.055,
+   "tail_curve": 0.42,
+   "font": "assets/fonts/Caveat.ttf"
+  },
+  "caption": {
+   "fill": [
+    246,
+    244,
+    236
+   ],
+   "ink": [
+    40,
+    40,
+    40
+   ],
+   "text_ink": [
+    30,
+    30,
+    30
+   ],
+   "stroke_frac": 0.005,
+   "wobble": 0.0,
+   "tail_curve": 0.0,
+   "font": "assets/fonts/Neucha.ttf"
+  }
+ },
+ "lines": [
+  {
+   "speaker": "ПЛАВЕЦЬ",
+   "panel": 0,
+   "at": [
+    210,
+    790
+   ],
+   "text": "О, який вид!"
+  },
+  {
+   "speaker": "ЧОЛОВІК",
+   "panel": 2,
+   "at": [
+    2304,
+    380
+   ],
+   "text": "АЙ!!"
+  }
+ ]
+}

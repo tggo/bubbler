@@ -1,0 +1,23 @@
+{
+ "cast": {},
+ "lines": [
+  {
+   "speaker": "IVA",
+   "text": "You said the roof was safe."
+  },
+  {
+   "speaker": "TEO",
+   "text": "I SAID SAFE ENOUGH!",
+   "kind": "shout"
+  },
+  {
+   "speaker": "IVA",
+   "text": "Those are different words.",
+   "kind": "thought"
+  },
+  {
+   "speaker": "TEO",
+   "text": "They are. Mind the third step."
+  }
+ ]
+}

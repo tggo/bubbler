@@ -1,0 +1,158 @@
+[
+ {
+  "index": 0,
+  "speaker": "",
+  "text": "Thursday. The fourth one this month.",
+  "box": [
+   4.0,
+   6.0,
+   255.0,
+   153.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 2,
+  "font_px": 27,
+  "lines": [
+   "Thursday. The",
+   "fourth one this",
+   "month."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 1,
+  "speaker": "VERA",
+  "text": "He is forty minutes late and still typing.",
+  "box": [
+   302.0,
+   656.0,
+   626.0,
+   754.0
+  ],
+  "tail": [
+   446.191467461586,
+   455.56756157150267
+  ],
+  "speaker_box": [
+   211.4,
+   205.9,
+   729.2,
+   1208.3
+  ],
+  "panel": 2,
+  "font_px": 27,
+  "lines": [
+   "He is forty minutes",
+   "late and still typing."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 2,
+  "speaker": "VERA",
+  "text": "Nobody looks like their photo. Nobody.",
+  "box": [
+   996.0,
+   920.0,
+   1337.0,
+   1018.0
+  ],
+  "tail": [
+   1209.3017382264138,
+   741.7650363998412
+  ],
+  "speaker_box": [
+   810.8,
+   18.8,
+   1705.3,
+   1220.9
+  ],
+  "panel": 0,
+  "font_px": 27,
+  "lines": [
+   "Nobody looks like",
+   "their photo. Nobody."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 3,
+  "speaker": "",
+  "text": "She walked the long way home on purpose.",
+  "box": [
+   1661.0,
+   6.0,
+   2009.0,
+   104.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 1,
+  "font_px": 27,
+  "lines": [
+   "She walked the long",
+   "way home on purpose."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 4,
+  "speaker": "VERA",
+  "text": "You were waiting out here the whole time?",
+  "box": [
+   2798.0,
+   482.0,
+   3044.0,
+   677.0
+  ],
+  "tail": [
+   2931.830516395569,
+   396.59468130559924
+  ],
+  "speaker_box": [
+   2636.5,
+   47.2,
+   3187.5,
+   1182.0
+  ],
+  "panel": 3,
+  "font_px": 27,
+  "lines": [
+   "You were",
+   "waiting out",
+   "here the whole",
+   "time?"
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 5,
+  "speaker": "VERA",
+  "text": "Fine. Come on. You can have the couch.",
+  "box": [
+   3087.0,
+   505.0,
+   3317.0,
+   652.0
+  ],
+  "tail": [
+   3020.608953895569,
+   396.2787438055992
+  ],
+  "speaker_box": [
+   2636.5,
+   47.2,
+   3187.5,
+   1182.0
+  ],
+  "panel": 3,
+  "font_px": 27,
+  "lines": [
+   "Fine. Come on.",
+   "You can have",
+   "the couch."
+  ],
+  "kind": "speech"
+ }
+]

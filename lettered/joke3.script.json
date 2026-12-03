@@ -1,0 +1,32 @@
+{
+ "cast": {
+  "ТАТО": "middle-aged stocky man with thinning short brown hair and stubble, faded grey t-shirt, blue jeans, white socks",
+  "СИН": "young blond boy in a green striped t-shirt, denim shorts, red sneakers"
+ },
+ "lines": [
+  {
+   "caption": true,
+   "text": "Тато сидів на підлозі й гарчав на шестигранний ключ."
+  },
+  {
+   "caption": true,
+   "text": "Навколо — гора ДСП і три інструкції шведською."
+  },
+  {
+   "caption": true,
+   "text": "Ще одна спроба — і знову не сходиться."
+  },
+  {
+   "caption": true,
+   "text": "Молодший брат простягнув йому коробочку соку."
+  },
+  {
+   "speaker": "СИН",
+   "text": "До колеса Пана Пухнастика ти терплячіший."
+  },
+  {
+   "speaker": "ТАТО",
+   "text": "Воно принаймні приїхало вже зібраним."
+  }
+ ]
+}

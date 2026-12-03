@@ -1,0 +1,13 @@
+{
+ "cast": {
+   "VERA": "young woman with short choppy black hair, pale skin, smudged black eyeliner, black turtleneck sweater"
+ },
+ "lines": [
+   {"caption": true, "text": "Thursday. The fourth one this month."},
+   {"speaker": "VERA", "text": "He is forty minutes late and still typing."},
+   {"speaker": "VERA", "text": "Nobody looks like their photo. Nobody."},
+   {"caption": true, "text": "She walked the long way home on purpose."},
+   {"speaker": "VERA", "text": "You were waiting out here the whole time?"},
+   {"speaker": "VERA", "text": "Fine. Come on. You can have the couch."}
+ ]
+}

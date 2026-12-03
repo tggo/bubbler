@@ -1,0 +1,15 @@
+{
+ "cast": {
+   "MARA": "woman with a shaved head and a jagged scar through one eyebrow, worn red bomber jacket",
+   "TEO": "heavyset older man, thick grey moustache, blue apron",
+   "BO": "twelve-year-old kid, oversized denim jacket covered in enamel pins, yellow rain boots"
+ },
+ "lines": [
+   {"speaker": "TEO", "text": "The register is off by one line."},
+   {"speaker": "MARA", "text": "Off by one is still off."},
+   {"speaker": "TEO", "text": "Nobody reads the bottom margin."},
+   {"speaker": "BO", "text": "I read it."},
+   {"speaker": "MARA", "text": "He reads everything. Pull it again."},
+   {"speaker": "BO", "text": "That one is straight. I checked twice."}
+ ]
+}

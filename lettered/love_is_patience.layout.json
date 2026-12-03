@@ -1,0 +1,82 @@
+[
+ {
+  "index": 0,
+  "speaker": "",
+  "text": "Love is... waiting in the cold and not minding.",
+  "box": [
+   4.0,
+   7.0,
+   400.0,
+   116.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 2,
+  "font_px": 29,
+  "lines": [
+   "Love is... waiting in the",
+   "cold and not minding."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 1,
+  "speaker": "",
+  "text": "Love is... running the last hundred metres.",
+  "box": [
+   1021.0,
+   7.0,
+   1390.0,
+   116.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 0,
+  "font_px": 29,
+  "lines": [
+   "Love is... running the",
+   "last hundred metres."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 2,
+  "speaker": "",
+  "text": "Love is... arriving late and forgiven anyway.",
+  "box": [
+   2044.0,
+   7.0,
+   2417.0,
+   116.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 1,
+  "font_px": 29,
+  "lines": [
+   "Love is... arriving late",
+   "and forgiven anyway."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 3,
+  "speaker": "",
+  "text": "Love is... letting the bus go without you.",
+  "box": [
+   3068.0,
+   7.0,
+   3416.0,
+   116.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 3,
+  "font_px": 29,
+  "lines": [
+   "Love is... letting the",
+   "bus go without you."
+  ],
+  "kind": "caption"
+ }
+]

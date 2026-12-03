@@ -1,0 +1,115 @@
+[
+ {
+  "index": 0,
+  "speaker": "SURI",
+  "text": "The road stops here. On every map I have.",
+  "box": [
+   412.0,
+   92.0,
+   723.0,
+   282.0
+  ],
+  "tail": [
+   373.13085435032843,
+   270.25454338502885
+  ],
+  "speaker_box": [
+   111.3,
+   195.5,
+   551.4,
+   956.4
+  ],
+  "panel": 0,
+  "font_px": 34,
+  "lines": [
+   "The road stops",
+   "here. On every",
+   "map I have."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 1,
+  "speaker": "BO",
+  "text": "But I walked it. Last summer.",
+  "box": [
+   1285.0,
+   37.0,
+   1602.0,
+   164.0
+  ],
+  "tail": [
+   1654.409045739174,
+   220.5007660938263
+  ],
+  "speaker_box": [
+   1541.1,
+   90.4,
+   2015.7,
+   1017.6
+  ],
+  "panel": 1,
+  "font_px": 34,
+  "lines": [
+   "But I walked it.",
+   "Last summer."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 2,
+  "speaker": "SURI",
+  "text": "Then the map is wrong, not you.",
+  "box": [
+   2120.0,
+   512.0,
+   2449.0,
+   639.0
+  ],
+  "tail": [
+   2332.5963985443113,
+   475.10614635181423
+  ],
+  "speaker_box": [
+   2024.7,
+   97.5,
+   2577.0,
+   1019.8
+  ],
+  "panel": 2,
+  "font_px": 34,
+  "lines": [
+   "Then the map is",
+   "wrong, not you."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 3,
+  "speaker": "BO",
+  "text": "Can I be the one who fixes it?",
+  "box": [
+   3683.0,
+   42.0,
+   4025.0,
+   169.0
+  ],
+  "tail": [
+   3819.941061258316,
+   215.01886542558668
+  ],
+  "speaker_box": [
+   3580.7,
+   168.5,
+   4070.5,
+   986.4
+  ],
+  "panel": 3,
+  "font_px": 34,
+  "lines": [
+   "Can I be the one",
+   "who fixes it?"
+  ],
+  "kind": "speech"
+ }
+]

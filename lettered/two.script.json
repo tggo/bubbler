@@ -1,0 +1,12 @@
+{
+ "cast": {
+   "IVA": "young woman in a patched green raincoat, copper braid, round wire glasses, holding a terracotta pot",
+   "STRANGER": "a second person entering the frame, not wearing a green raincoat"
+ },
+ "lines": [
+   {"speaker": "IVA", "text": "It rained for six days straight."},
+   {"speaker": "IVA", "text": "I almost lost the whole tray."},
+   {"speaker": "STRANGER", "text": "You said that last spring too."},
+   {"speaker": "IVA", "text": "And I was right then as well."}
+ ]
+}

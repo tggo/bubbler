@@ -1,0 +1,12 @@
+{
+ "cast": {
+   "KEM": "buzzcut with a lightning shave line, grease on both cheeks, sleeveless coveralls",
+   "VOICE": "off-panel"
+ },
+ "lines": [
+   {"speaker": "KEM", "text": "Three days and it still won't turn over."},
+   {"speaker": "KEM", "text": "Fine. We do this the ugly way."},
+   {"speaker": "KEM", "text": "Hold still."},
+   {"speaker": "KEM", "text": "There. Told you it was the coil."}
+ ]
+}

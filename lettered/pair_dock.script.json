@@ -1,0 +1,12 @@
+{
+ "cast": {
+   "NILS": "lanky young man, ash-blond undercut, oversized fisherman's knit, orange foam headphones around his neck",
+   "ODILE": "older woman, deeply tanned lined face, white cropped hair, faded navy peacoat"
+ },
+ "lines": [
+   {"speaker": "NILS", "text": "Nothing on any channel since four."},
+   {"speaker": "ODILE", "text": "That is because you snapped the antenna."},
+   {"speaker": "NILS", "text": "I did not snap it. The crate snapped it."},
+   {"speaker": "ODILE", "text": "Sit down. The fog lifts at seven either way."}
+ ]
+}

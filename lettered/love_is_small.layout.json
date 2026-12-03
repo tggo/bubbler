@@ -1,0 +1,83 @@
+[
+ {
+  "index": 0,
+  "speaker": "",
+  "text": "Love is... the dry side of the umbrella.",
+  "box": [
+   5.0,
+   9.0,
+   318.0,
+   103.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 0,
+  "font_px": 25,
+  "lines": [
+   "Love is... the dry",
+   "side of the umbrella."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 1,
+  "speaker": "",
+  "text": "Love is... not waking her to say goodnight.",
+  "box": [
+   1028.0,
+   9.0,
+   1344.0,
+   103.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 1,
+  "font_px": 25,
+  "lines": [
+   "Love is... not waking",
+   "her to say goodnight."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 2,
+  "speaker": "",
+  "text": "Love is... giving away the fuller cup.",
+  "box": [
+   2051.0,
+   9.0,
+   2280.0,
+   150.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 2,
+  "font_px": 25,
+  "lines": [
+   "Love is... giving",
+   "away the fuller",
+   "cup."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 3,
+  "speaker": "",
+  "text": "Love is... one set of footprints becoming two.",
+  "box": [
+   3073.0,
+   9.0,
+   3449.0,
+   103.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 3,
+  "font_px": 25,
+  "lines": [
+   "Love is... one set of",
+   "footprints becoming two."
+  ],
+  "kind": "caption"
+ }
+]

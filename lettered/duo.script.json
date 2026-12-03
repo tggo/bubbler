@@ -1,0 +1,12 @@
+{
+ "cast": {
+   "IVA": "young woman in a bright green raincoat, copper braid, round glasses",
+   "TEO": "heavyset older man, thick grey moustache, blue apron"
+ },
+ "lines": [
+   {"speaker": "IVA", "text": "You said the roof was safe."},
+   {"speaker": "TEO", "text": "I said it was safe enough."},
+   {"speaker": "IVA", "text": "Those are different words."},
+   {"speaker": "TEO", "text": "They are. Mind the third step."}
+ ]
+}

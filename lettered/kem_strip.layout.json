@@ -1,0 +1,117 @@
+[
+ {
+  "index": 0,
+  "speaker": "KEM",
+  "text": "Three days and it still won't turn over.",
+  "box": [
+   532.0,
+   527.0,
+   934.0,
+   646.0
+  ],
+  "tail": [
+   653.086964468956,
+   265.98435760326385
+  ],
+  "speaker_box": [
+   260.2,
+   148.3,
+   863.7,
+   990.8
+  ],
+  "panel": 1,
+  "font_px": 32,
+  "lines": [
+   "Three days and it",
+   "still won't turn over."
+  ],
+  "kind": "speech",
+  "style": "default"
+ },
+ {
+  "index": 1,
+  "speaker": "KEM",
+  "text": "Fine. We do this the ugly way.",
+  "box": [
+   1116.0,
+   86.0,
+   1436.0,
+   205.0
+  ],
+  "tail": [
+   1530.7599954366683,
+   205.28038011455538
+  ],
+  "speaker_box": [
+   1125.9,
+   132.4,
+   1926.9,
+   919.6
+  ],
+  "panel": 0,
+  "font_px": 32,
+  "lines": [
+   "Fine. We do this",
+   "the ugly way."
+  ],
+  "kind": "speech",
+  "style": "default"
+ },
+ {
+  "index": 2,
+  "speaker": "KEM",
+  "text": "Hold still.",
+  "box": [
+   2786.0,
+   158.0,
+   2976.0,
+   218.0
+  ],
+  "tail": [
+   2700.0399204063415,
+   291.6641363942146
+  ],
+  "speaker_box": [
+   2132.4,
+   76.9,
+   3034.9,
+   996.5
+  ],
+  "panel": 2,
+  "font_px": 32,
+  "lines": [
+   "Hold still."
+  ],
+  "kind": "speech",
+  "style": "default"
+ },
+ {
+  "index": 3,
+  "speaker": "KEM",
+  "text": "There. Told you it was the coil.",
+  "box": [
+   3505.0,
+   226.0,
+   3813.0,
+   345.0
+  ],
+  "tail": [
+   3504.858769416809,
+   381.7915411901474
+  ],
+  "speaker_box": [
+   3334.0,
+   344.8,
+   3939.0,
+   946.1
+  ],
+  "panel": 3,
+  "font_px": 32,
+  "lines": [
+   "There. Told you",
+   "it was the coil."
+  ],
+  "kind": "speech",
+  "style": "default"
+ }
+]

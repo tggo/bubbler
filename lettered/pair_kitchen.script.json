@@ -1,0 +1,12 @@
+{
+ "cast": {
+   "SURI": "woman with a dark bob and blunt fringe, tortoiseshell glasses, mustard cardigan",
+   "BO": "twelve-year-old kid, gap-toothed grin, oversized denim jacket covered in enamel pins"
+ },
+ "lines": [
+   {"speaker": "SURI", "text": "The road stops here. On every map I have."},
+   {"speaker": "BO", "text": "But I walked it. Last summer."},
+   {"speaker": "SURI", "text": "Then the map is wrong, not you."},
+   {"speaker": "BO", "text": "Can I be the one who fixes it?"}
+ ]
+}

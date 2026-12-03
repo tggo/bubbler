@@ -1,0 +1,126 @@
+[
+ {
+  "index": 0,
+  "speaker": "",
+  "text": "The mast had been dead for eleven years.",
+  "box": [
+   4.0,
+   7.0,
+   397.0,
+   116.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 1,
+  "font_px": 29,
+  "lines": [
+   "The mast had been",
+   "dead for eleven years."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 1,
+  "speaker": "ODILE",
+  "text": "It is taller up close.",
+  "box": [
+   1677.0,
+   33.0,
+   1895.0,
+   160.0
+  ],
+  "tail": [
+   1665.7711970806122,
+   268.29432995557784
+  ],
+  "speaker_box": [
+   1022.9401611328126,
+   160.27316284179688,
+   1930.3950439453124,
+   1026.6
+  ],
+  "panel": 2,
+  "font_px": 34,
+  "lines": [
+   "It is taller",
+   "up close."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 2,
+  "speaker": "NILS",
+  "text": "Everything is.",
+  "box": [
+   2837.0,
+   46.0,
+   3062.0,
+   173.0
+  ],
+  "tail": [
+   2825.144023666382,
+   216.43968551130297
+  ],
+  "speaker_box": [
+   2494.0,
+   92.1,
+   3121.3,
+   1021.0
+  ],
+  "panel": 0,
+  "font_px": 34,
+  "lines": [
+   "Everything",
+   "is."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 3,
+  "speaker": "",
+  "text": "She had promised herself she would not watch.",
+  "box": [
+   3070.0,
+   7.0,
+   3459.0,
+   101.0
+  ],
+  "tail": null,
+  "speaker_box": null,
+  "panel": 3,
+  "font_px": 25,
+  "lines": [
+   "She had promised herself",
+   "she would not watch."
+  ],
+  "kind": "caption"
+ },
+ {
+  "index": 4,
+  "speaker": "ODILE",
+  "text": "Three rungs is not a climb.",
+  "box": [
+   3377.0,
+   320.0,
+   3677.0,
+   447.0
+  ],
+  "tail": [
+   3541.527486219406,
+   487.30005597372053
+  ],
+  "speaker_box": [
+   3258.4,
+   472.7,
+   3796.4,
+   1016.7
+  ],
+  "panel": 3,
+  "font_px": 34,
+  "lines": [
+   "Three rungs is",
+   "not a climb."
+  ],
+  "kind": "speech"
+ }
+]

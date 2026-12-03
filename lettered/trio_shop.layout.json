@@ -1,0 +1,170 @@
+[
+ {
+  "index": 0,
+  "speaker": "TEO",
+  "text": "The register is off by one line.",
+  "box": [
+   412.0,
+   576.0,
+   712.0,
+   699.0
+  ],
+  "tail": [
+   562.0,
+   560.939725
+  ],
+  "speaker_box": [
+   383.5,
+   232.1,
+   746.2,
+   962.0
+  ],
+  "panel": 3,
+  "font_px": 33,
+  "lines": [
+   "The register is",
+   "off by one line."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 1,
+  "speaker": "MARA",
+  "text": "Off by one is still off.",
+  "box": [
+   1065.0,
+   497.0,
+   1270.0,
+   613.0
+  ],
+  "tail": [
+   1260.4072026634217,
+   247.15744201247696
+  ],
+  "speaker_box": [
+   1038.5,
+   111.3,
+   1519.0,
+   968.7
+  ],
+  "panel": 2,
+  "font_px": 31,
+  "lines": [
+   "Off by one",
+   "is still off."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 2,
+  "speaker": "TEO",
+  "text": "Nobody reads the bottom margin.",
+  "box": [
+   1433.0,
+   749.0,
+   1768.0,
+   865.0
+  ],
+  "tail": [
+   1558.917252445221,
+   249.3452546653748
+  ],
+  "speaker_box": [
+   1364.0,
+   105.9,
+   1752.3,
+   951.8
+  ],
+  "panel": 2,
+  "font_px": 31,
+  "lines": [
+   "Nobody reads the",
+   "bottom margin."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 3,
+  "speaker": "BO",
+  "text": "I read it.",
+  "box": [
+   2418.0,
+   55.0,
+   2601.0,
+   117.0
+  ],
+  "tail": [
+   2552.6166464233397,
+   233.2541005188942
+  ],
+  "speaker_box": [
+   2374.4,
+   234.1,
+   2799.3,
+   1007.7
+  ],
+  "panel": 1,
+  "font_px": 33,
+  "lines": [
+   "I read it."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 4,
+  "speaker": "MARA",
+  "text": "He reads everything. Pull it again.",
+  "box": [
+   2016.0,
+   587.0,
+   2366.0,
+   772.0
+  ],
+  "tail": [
+   2303.9693061637877,
+   420.15623668146134
+  ],
+  "speaker_box": [
+   2034.0,
+   104.3,
+   2518.9,
+   1008.8
+  ],
+  "panel": 1,
+  "font_px": 33,
+  "lines": [
+   "He reads",
+   "everything. Pull it",
+   "again."
+  ],
+  "kind": "speech"
+ },
+ {
+  "index": 5,
+  "speaker": "BO",
+  "text": "That one is straight. I checked twice.",
+  "box": [
+   3398.0,
+   702.0,
+   3809.0,
+   825.0
+  ],
+  "tail": [
+   3881.142599449158,
+   427.96720832214356
+  ],
+  "speaker_box": [
+   3658.5,
+   317.7,
+   4034.7,
+   1007.0
+  ],
+  "panel": 0,
+  "font_px": 33,
+  "lines": [
+   "That one is straight.",
+   "I checked twice."
+  ],
+  "kind": "speech"
+ }
+]
