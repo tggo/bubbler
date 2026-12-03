@@ -67,8 +67,8 @@
   <figure><img src="examples/love_is_small.jpg" alt="Strip with captions" loading="lazy"><figcaption>Captions without tails.</figcaption></figure>
 
   <h2>Run it</h2>
-<pre><code>git clone https://github.com/tggo/bubbler && cd bubbler
-make run-cpu FACE=/path/to/face_yolov8m.pt     # or make run-gpu
+<pre><code>docker run -p 8021:8021 -v /path/to/face_yolov8m.pt:/app/models/face_yolov8m.pt:ro ghcr.io/tggo/bubbler:cpu
+# or :gpu with --gpus all; or build: make run-cpu FACE=...
 # open http://localhost:8021/</code></pre>
 <p>Or without Docker:</p>
 <pre><code>pip install -r requirements.txt
