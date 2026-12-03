@@ -248,7 +248,11 @@ def detect_faces(img: np.ndarray, conf: float = 0.25) -> list[Box]:
     except Exception:
         try:
             r = _FACE["m"].predict(img, imgsz=1280, conf=conf, verbose=False, device="cpu")[0]
-        except Exception:
+        except Exception as e:
+            # Loud, not silent: a broken torch/torchvision pair failed every detection here and
+            # the service lettered panels with no faces at all (Docker image, 2026-12-03).
+            import sys as _sys
+            print(f"detect_faces: face model failed: {e!r}", file=_sys.stderr)
             return []
     if r.boxes is None:
         return []

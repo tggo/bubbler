@@ -1,0 +1,12 @@
+.git
+data
+reports
+history
+models
+lettered
+docs
+tests
+replay-out
+**/__pycache__
+.venv
+assets/fonts/*.ttf
