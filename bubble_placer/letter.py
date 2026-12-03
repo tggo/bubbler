@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import math
+import random
 import os
 from dataclasses import dataclass, asdict, field
 
@@ -50,7 +51,7 @@ class Placed:
     panel: int
     font_px: int
     lines: list[str] = field(default_factory=list)
-    kind: str = "speech"          # "speech" | "shout" | "thought" | "caption"
+    kind: str = "speech"          # "speech" | "shout" | "thought" | "crystal" | "caption"
     style: str = "default"        # key into the page's style table
 
 
@@ -362,6 +363,88 @@ def _bezier(p0, p1, p2, n: int = 14):
             for t in (i / n for i in range(n + 1))]
 
 
+# Crystal balloon: an upright hexagon-ish outline with a peak left of centre, near-vertical sides,
+# a kink low on the right and a V at the bottom — traced off a manga reference (2026-12-04), in
+# units of the half-box. Edges bow *inward* by CRYSTAL_SAG of their length; 0.02 was picked by eye
+# against the reference over 0 and 0.04 (0.04 reads as a shield).
+CRYSTAL_UNIT = [(-0.22, -1.0), (0.92, -0.7), (1.0, 0.5), (0.9, 0.62), (0.1, 1.0),
+                (-0.85, 0.8), (-1.0, -0.68)]
+CRYSTAL_SAG = 0.02
+
+# Reactions drawn as a shape, not set as a glyph: most lettering faces have no U+2665, and PIL
+# draws a missing glyph as nothing — an empty balloon, not an error.
+HEART_TEXTS = {"♥", "❤", "❤️", "<3"}
+
+
+def is_reaction(text: str) -> bool:
+    """A one-mark balloon (♥, !, ?!, …): sized upright around the mark, not wrapped like prose."""
+    t = text.strip()
+    return t in HEART_TEXTS or (0 < len(t) <= 3 and not any(ch.isalnum() for ch in t))
+
+
+def heart_points(hx: float, hy: float, w: float, n: int = 120) -> list:
+    """Classic parametric heart, `w` wide, centred on (hx, hy)."""
+    pts = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        x = 16 * math.sin(t) ** 3
+        y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        pts.append((hx + x * w / 32, hy - (y + 2.5) * w / 32))
+    return pts
+
+
+def crystal_ring(cx: float, cy: float, rx: float, ry: float, seed: int,
+                 tip: tuple | None = None, base: float = 0.0,
+                 sag: float = CRYSTAL_SAG, jitter: float = 0.025) -> list:
+    """Closed outline of a crystal balloon, tail included.
+
+    The tail is a straight-flanked spike set into whichever side the ray centre->tip crosses,
+    mouth `base` wide, centred on the crossing and slid along the side so it never reaches a
+    corner (a mouth on a corner collapses the spike into a line — seen on the first try). Side
+    edges are quadratics bowed toward the centre; the spike's flanks stay straight.
+    """
+    rnd = random.Random(seed)
+    V = [(cx + rx * (x + rnd.uniform(-jitter, jitter)), cy + ry * (y + rnd.uniform(-jitter, jitter)))
+         for x, y in CRYSTAL_UNIT]
+    spike = None
+    if tip:
+        dx, dy = tip[0] - cx, tip[1] - cy
+        for k in range(len(V)):
+            a, b = V[k], V[(k + 1) % len(V)]
+            ex, ey = b[0] - a[0], b[1] - a[1]
+            den = dx * ey - dy * ex
+            if abs(den) < 1e-9:
+                continue
+            t = ((a[0] - cx) * dy - (a[1] - cy) * dx) / den    # along the edge
+            u = ((a[0] - cx) * ey - (a[1] - cy) * ex) / den     # along the ray
+            if 0 <= t <= 1 and u > 0:
+                L = math.hypot(ex, ey)
+                h = min(base / 2, 0.4 * L) / L
+                t = min(max(t, 0.1 + h), 0.9 - h)
+                spike = (k, t - h, t + h)
+                break
+    pts = []
+    for k in range(len(V)):
+        a, b = V[k], V[(k + 1) % len(V)]
+        segs = [(a, b)]
+        if spike and spike[0] == k:
+            m0 = (a[0] + (b[0] - a[0]) * spike[1], a[1] + (b[1] - a[1]) * spike[1])
+            m1 = (a[0] + (b[0] - a[0]) * spike[2], a[1] + (b[1] - a[1]) * spike[2])
+            segs = [(a, m0), None, (m1, b)]
+        for sg in segs:
+            if sg is None:                       # the spike: straight flanks, no bow
+                pts += [m0, tuple(tip)]
+                continue
+            p0, p1 = sg
+            mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+            vx, vy = cx - mx, cy - my
+            vn = max(1e-6, math.hypot(vx, vy))
+            c = (mx + vx / vn * 2 * sag * L, my + vy / vn * 2 * sag * L)
+            pts += _bezier(p0, c, p1)[:-1]
+    return pts
+
+
 def splice_tail(ring: list, cx: float, cy: float, tip: tuple, base: float,
                 curve: float = 0.30) -> list:
     """One closed outline: the balloon's ring with the tail grafted into it.
@@ -610,6 +693,10 @@ def draw_balloon(img: np.ndarray, p: Placed, tall: bool = False,
         return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
 
     def _text():
+        if p.text.strip() in HEART_TEXTS:
+            d.polygon(heart_points(cx, cy, bw * 0.36), fill=text_c)
+            d.commit(grain=1.0, seed=seed)
+            return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
         d.commit(grain=1.0, seed=seed)
         f = _font(p.font_px, st.font, rich.plain(' '.join(p.lines)))
         fc = rich.face(f)
@@ -670,6 +757,15 @@ def draw_balloon(img: np.ndarray, p: Placed, tall: bool = False,
     if p.kind == "thought":
         return _thought(img, im, d, p, cx, cy, bw, bh, tip, fill_c, ink_c, stroke, stage, _text,
                         _body_out)
+
+    if p.kind == "crystal":
+        base = max(8.0, min(bw, bh) * 0.16)
+        ring = crystal_ring(cx, cy, bw / 2, bh / 2, seed=int(x0) * 31 + int(y0), tip=tip, base=base)
+        d.polygon(ring, fill=fill_c)
+        d.line(ring + [ring[0]], fill=ink_c, width=stroke, joint="curve")
+        if stage == "body":
+            return _body_out()
+        return _text()
 
     ring = wobble_ring(cx, cy, bw / 2, (y1 - y0) / 2, st.wobble if st.wobble > 0.008 else 0.0,
                        seed=int(x0) * 31 + int(y0))

@@ -30,8 +30,8 @@ os.chdir(ROOT)
 
 from bubble_placer.dataset import reading_order            # noqa: E402
 from bubble_placer.letter import (ASPECT, ASPECT_CAPTION, ASPECT_TALL, Placed,  # noqa: E402
-                                  detect_faces, dump, face_of, fit_text, head_box, render,
-                                  tail_for)
+                                  detect_faces, dump, face_of, fit_text, head_box,
+                                  is_reaction, render, tail_for)
 from bubble_placer.placers.heuristic import _edge_energy, best_window  # noqa: E402
 from bubble_placer.schema import Box, Sample, area, center, clip, intersect  # noqa: E402
 from bubble_placer.style import BalloonStyle  # noqa: E402
@@ -564,9 +564,14 @@ def letter(page: np.ndarray, lab: dict, script: dict, rtl: bool = False,
         # A shout's spikes and a thought's lobes sit outside the text ellipse. Grow the body the
         # placer reserves so the search accounts for them, rather than letting the drawing spill
         # past the box it was given (spike/lobe sizes from agent-comic-kit's renderer).
-        kind = line.get("kind") if line.get("kind") in ("shout", "thought") else "speech"
+        kind = line.get("kind") if line.get("kind") in ("shout", "thought", "crystal") else "speech"
         if not is_cap and kind != "speech":
             bw, bh = bw * 1.22, bh * 1.22
+        if not is_cap and is_reaction(line["text"]):
+            # A reaction is one mark, not a sentence: an upright balloon around it (reference
+            # 2026-12-04: the heart fills ~a third of the width, the balloon ~1.15x taller than wide).
+            bw = px * 2.8
+            bh = bw * 1.15
         panel_chars = figures_in(chars, faces, pb)
         # Rivals for a face are figures the script gives to *another* speaker. Not every Magi box:
         # Magi returns duplicates of one person (joke3's son came back as a 479px box and a 316px
@@ -761,7 +766,7 @@ def letter(page: np.ndarray, lab: dict, script: dict, rtl: bool = False,
             cost += 0.90 * (d / max(1e-6, d.max()))
 
         x, y, sc = best_window(cost, int(round(bw)), int(round(bh)))
-        if not is_cap:
+        if not is_cap and not is_reaction(line["text"]):   # one mark: nothing to re-wrap
             # A letterer re-wraps a line to fit the space it has. Sized only at the measured 2:1,
             # a three-line balloon outgrew the gap beside the octopus's head by 60px and the
             # placer sent it to the floor, 900px from the speaker, rather than set the same words
