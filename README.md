@@ -18,8 +18,11 @@ the dialogue; it gives back the same art with balloons drawn in.
   text colour are read from an already-lettered page, clustered, and assigned to speakers.
 - **Font matching**: a lettering face is picked by measuring stroke weight and width of
   reference lettering against rendered candidates, and returned as a ranked shortlist.
-- Balloon kinds: `speech`, `shout`, `whisper`, `thought`, `caption`, and `free` (sound effects,
-  no balloon).
+- Balloon kinds: `speech`, `shout`, `whisper`, `thought`, `crystal` (a faceted manga balloon),
+  `caption`, and `free` (sound effects, no balloon). A one-mark line (`♥`, `!?`, `...`) gets an
+  upright balloon sized around the mark; a heart is drawn as a shape, so it works in any font.
+- **Brush line**: `"brush": 0.4` in a style gives every outline a pen-pressure swing, different on
+  each balloon and identical on every re-render.
 
 The project also contains the evaluation machinery used to build and check the placement
 (erase real balloons from published pages, ask a placer to put them back, score the result).
@@ -55,6 +58,18 @@ from Magi, speakers are matched to figures, reading order is imposed across pane
 **Balloon kinds** — speech, a shout (`"kind": "shout"`), a thought cloud:
 
 ![balloon kinds](docs/examples/duo_kinds.jpg)
+
+**Crystal balloons and the brush line** — `"kind": "crystal"` draws a faceted outline with
+slightly concave sides; every balloon gets its own variant of the shape, so a row of them does not
+read as one stamp. Reactions and short text both fit. Bottom row: the brush line (`"brush": 0.4`)
+on speech, a shout and a caption:
+
+![crystal balloons and the brush line](docs/examples/crystal_brush.jpg)
+
+**The same strip, brush line on** — re-rendered from its stored layout with `"brush": 0.45`, and
+the short "I read it." switched to a crystal, without recomputing the placement:
+
+![brush line on a strip](docs/examples/trio_shop_brush.jpg)
 
 **Per-speaker style** — one character lettered in a dark balloon with pale type, measured off a
 reference page by `scripts/measure_style.py`:

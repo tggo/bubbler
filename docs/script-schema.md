@@ -49,6 +49,7 @@ so the sequence you write is the sequence a reader gets.
 | `caption` | bool | narration. No speaker, no tail, square box pinned to the frame |
 | `panel` | int | pin the line to a panel outright, 0-indexed in reading order |
 | `at` | `[x, y]` | pin the speaker's face outright, in page pixels |
+| `kind` | string | `speech` (default), `shout`, `thought`, `crystal`. `crystal` is a faceted balloon with slightly concave sides, varied per balloon. A text of one to three marks and no letters (`♥`, `!?`, `...`) is sized as an upright reaction balloon in any kind; `♥`, `❤`, `<3` are drawn as a heart shape |
 
 A line is treated as a caption when `caption` is `true`, or when `speaker` is missing, empty, or
 one of `NARRATOR` / `CAPTION`. These are equivalent:
@@ -114,6 +115,7 @@ then paste its `styles` object in. Every field is optional and falls back to the
 | `text_ink` | `[b,g,r]` | lettering |
 | `stroke_frac` | float | outline weight as a fraction of balloon width, e.g. `0.004` |
 | `wobble` | float | how far the outline departs from a true ellipse, in units of its radius. `0` is a plotted ellipse; `0.03` is a drawn one; past `0.08` it reads as agitated |
+| `brush` | float | ink-line pressure: the outline's weight swells and thins along the contour. `0` is an even line; `0.4` reads as a brush. Varied per balloon, identical on re-render |
 | `tail_curve` | float | how far the tail's flanks bow. `0` is a straight wedge, `0.30` hooks |
 | `breakout` | bool | may a balloon cross the panel border on this comic |
 | `font` | path | lettering face for this style, e.g. `assets/fonts/BalsamiqSans.ttf`. `measure_style.py` fills this in by matching the reference's lettering shape against a catalogue (`scripts/fetch_fonts.py` builds one, Google Fonts, filtered to faces that actually carry Cyrillic if the page needs it) |
