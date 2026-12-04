@@ -393,9 +393,33 @@ def heart_points(hx: float, hy: float, w: float, n: int = 120) -> list:
     return pts
 
 
+def crystal_vertices(cx: float, cy: float, rx: float, ry: float, seed: int) -> list:
+    """The reference crystal, varied per balloon so a page of them does not read as one stamp.
+
+    Every change is bounded and low-frequency — a different family member, not noise: the peak
+    slides along the top, the shape may mirror, one long side may gain a kink, each corner moves
+    a little. Sides stay near-vertical and the bottom keeps its V, which is what makes it read as
+    the same kind of balloon. Seeded from the balloon's position, so a re-render is identical.
+    """
+    rnd = random.Random(seed)
+    u = [list(v) for v in CRYSTAL_UNIT]
+    u[0][0] = rnd.uniform(-0.40, 0.15)                 # where the roof peaks
+    u[4][0] = rnd.uniform(-0.15, 0.30)                 # where the bottom V points
+    u[3][1] = rnd.uniform(0.50, 0.72)                  # how high the right-hand kink sits
+    for v in u:
+        v[0] += rnd.uniform(-0.05, 0.05)
+        v[1] += rnd.uniform(-0.05, 0.05)
+    if rnd.random() < 0.4:                             # a second kink, on the left side
+        y = rnd.uniform(-0.2, 0.3)
+        u.insert(6, [-1.0 + rnd.uniform(0.03, 0.08), y])
+    if rnd.random() < 0.5:                             # mirror: the peak and kink swap sides
+        u = [[-x, y] for x, y in reversed(u)]
+    return [(cx + rx * x, cy + ry * y) for x, y in u]
+
+
 def crystal_ring(cx: float, cy: float, rx: float, ry: float, seed: int,
                  tip: tuple | None = None, base: float = 0.0,
-                 sag: float = CRYSTAL_SAG, jitter: float = 0.025) -> list:
+                 sag: float = CRYSTAL_SAG) -> list:
     """Closed outline of a crystal balloon, tail included.
 
     The tail is a straight-flanked spike set into whichever side the ray centre->tip crosses,
@@ -403,9 +427,7 @@ def crystal_ring(cx: float, cy: float, rx: float, ry: float, seed: int,
     corner (a mouth on a corner collapses the spike into a line — seen on the first try). Side
     edges are quadratics bowed toward the centre; the spike's flanks stay straight.
     """
-    rnd = random.Random(seed)
-    V = [(cx + rx * (x + rnd.uniform(-jitter, jitter)), cy + ry * (y + rnd.uniform(-jitter, jitter)))
-         for x, y in CRYSTAL_UNIT]
+    V = crystal_vertices(cx, cy, rx, ry, seed)
     spike = None
     if tip:
         dx, dy = tip[0] - cx, tip[1] - cy
@@ -443,6 +465,42 @@ def crystal_ring(cx: float, cy: float, rx: float, ry: float, seed: int,
             c = (mx + vx / vn * 2 * sag * L, my + vy / vn * 2 * sag * L)
             pts += _bezier(p0, c, p1)[:-1]
     return pts
+
+
+def ink_outline(d, ring: list, width: float, color, brush: float, seed: int) -> None:
+    """Stroke a closed outline. brush=0: the even line it always was. brush>0: a pen-pressure
+    line whose weight swells and thins along the contour.
+
+    The swing is a sum of three sinusoids over arc length, 2-3, 4-6 and 9-13 cycles per loop,
+    phases and counts drawn from `seed` — so no two balloons share a line, and one balloon
+    re-renders identically. Never thinner than 40% of the nominal weight: below that the line
+    breaks up and reads as a gap, not a lighter stroke.
+    """
+    if brush <= 0:
+        d.line(ring + [ring[0]], fill=color, width=max(1, int(round(width))), joint="curve")
+        return
+    rnd = random.Random(seed)
+    waves = [(rnd.randint(2, 3), rnd.uniform(0, 6.283), 0.55),
+             (rnd.randint(4, 6), rnd.uniform(0, 6.283), 0.30),
+             (rnd.randint(9, 13), rnd.uniform(0, 6.283), 0.15)]
+    n = len(ring)
+    seg = [math.hypot(ring[(i + 1) % n][0] - ring[i][0], ring[(i + 1) % n][1] - ring[i][1])
+           for i in range(n)]
+    total = max(1e-6, sum(seg))
+    acc, w = 0.0, []
+    for i in range(n):
+        s_ = acc / total
+        k = sum(a * math.sin(2 * math.pi * c * s_ + ph) for c, ph, a in waves)
+        w.append(width * max(0.4, 1.0 + brush * k))
+        acc += seg[i]
+    for i in range(n):
+        a, b = ring[i], ring[(i + 1) % n]
+        L = max(1e-6, seg[i])
+        nx, ny = -(b[1] - a[1]) / L, (b[0] - a[0]) / L
+        wa, wb = w[i] / 2, w[(i + 1) % n] / 2
+        d.polygon([(a[0] + nx * wa, a[1] + ny * wa), (b[0] + nx * wb, b[1] + ny * wb),
+                   (b[0] - nx * wb, b[1] - ny * wb), (a[0] - nx * wa, a[1] - ny * wa)], fill=color)
+        d.ellipse([a[0] - wa, a[1] - wa, a[0] + wa, a[1] + wa], fill=color)
 
 
 def splice_tail(ring: list, cx: float, cy: float, tip: tuple, base: float,
@@ -711,7 +769,15 @@ def draw_balloon(img: np.ndarray, p: Placed, tall: bool = False,
             return _text()
         # The narrator is not in the scene, so the box is square-cornered, tailless, and set
         # flush against the frame rather than floating in the art like a balloon.
-        d.rectangle([x0, y0, x1, y1], fill=fill_c, outline=ink_c, width=stroke)
+        if st.brush > 0:
+            box_ring = [(x0 + (x1 - x0) * i / 24, y0) for i in range(24)] + \
+                       [(x1, y0 + (y1 - y0) * i / 12) for i in range(12)] + \
+                       [(x1 - (x1 - x0) * i / 24, y1) for i in range(24)] + \
+                       [(x0, y1 - (y1 - y0) * i / 12) for i in range(12)]
+            d.polygon(box_ring, fill=fill_c)
+            ink_outline(d, box_ring, stroke, ink_c, st.brush, seed=int(x0) * 17 + int(y0) * 3)
+        else:
+            d.rectangle([x0, y0, x1, y1], fill=fill_c, outline=ink_c, width=stroke)
         if stage == "body":
             return _body_out()
         d.commit(grain=1.0, seed=seed)
@@ -762,7 +828,7 @@ def draw_balloon(img: np.ndarray, p: Placed, tall: bool = False,
         base = max(8.0, min(bw, bh) * 0.16)
         ring = crystal_ring(cx, cy, bw / 2, bh / 2, seed=int(x0) * 31 + int(y0), tip=tip, base=base)
         d.polygon(ring, fill=fill_c)
-        d.line(ring + [ring[0]], fill=ink_c, width=stroke, joint="curve")
+        ink_outline(d, ring, stroke, ink_c, st.brush, seed=int(x0) * 17 + int(y0) * 3)
         if stage == "body":
             return _body_out()
         return _text()
@@ -792,7 +858,7 @@ def draw_balloon(img: np.ndarray, p: Placed, tall: bool = False,
         base = max(8.0, base * TAIL_THIN)
         ring = splice_tail(ring, cx, cy, tip, base, curve=st.tail_curve)
     d.polygon(ring, fill=fill_c)
-    d.line(ring + [ring[0]], fill=ink_c, width=stroke, joint="curve")
+    ink_outline(d, ring, stroke, ink_c, st.brush, seed=int(x0) * 17 + int(y0) * 3)
     if stage == "body":
         return _body_out()
     return _text()

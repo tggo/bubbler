@@ -39,6 +39,7 @@ class BalloonStyle:
     stroke_frac: float = 1 / 70                       # of balloon width
     wobble: float = 0.0                               # outline deviation / mean radius
     glow: tuple[int, int, int] | None = None          # halo colour, if the balloon has one
+    brush: float = 0.0                                # ink-line pressure swing: 0 even, ~0.4 brush
     tail_curve: float = 0.30                          # how far the tail's flanks bow
     font: str = ""                                    # lettering face; empty = house default
     breakout: bool = False                            # may cross the panel border
